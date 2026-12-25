@@ -762,7 +762,7 @@
       position: fixed;
       z-index: 3000;
       pointer-events: none;
-      width: 160px;
+      width: 280px;
       border-radius: 6px;
       overflow: hidden;
       border: 1px solid #5a3040;
@@ -1172,14 +1172,14 @@
     .detail-panel {
       display: flex;
       gap: 28px;
-      max-width: 920px;
+      max-width: 1180px;
       width: 100%;
       background: var(--bg-panel);
       border: 2px solid var(--accent);
       border-radius: 12px;
       padding: 24px;
       box-shadow: 0 0 40px rgba(232,160,32,0.25), var(--shadow);
-      max-height: 90vh;
+      max-height: 92vh;
       overflow: auto;
     }
 
@@ -1191,13 +1191,22 @@
     }
 
     .detail-images img {
-      width: 260px;
+      width: 420px;
+      max-width: 46vw;
       aspect-ratio: 5/7;
       object-fit: cover;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: #111;
       box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .detail-images img:hover {
+      transform: scale(1.14);
+      box-shadow: 0 10px 32px rgba(0,0,0,0.7);
+      position: relative;
+      z-index: 2;
     }
 
     .detail-images .token-block {
@@ -1213,7 +1222,8 @@
     }
 
     .detail-images .token-block img {
-      width: 180px;
+      width: 280px;
+      max-width: 36vw;
       border-color: var(--purple-glow);
       box-shadow: 0 0 16px rgba(155,77,176,0.35);
     }
@@ -1358,7 +1368,8 @@
       <div class="deck-footer">
         <div class="deck-footer-row">
           <button class="btn-stats" id="statsBtn">Stats</button>
-          <button class="btn-export" id="exportBtn">Export</button>
+          <button class="btn-export" id="exportTtsBtn" title="Tabletop Simulator JSON">TTS</button>
+          <button class="btn-export" id="exportUntapBtn" title="Untap.in text list">Untap</button>
           <button class="btn-clear" id="clearDeckBtn">Clear</button>
         </div>
       </div>
@@ -1772,6 +1783,9 @@
           "Once Per Turn",
           "Aggressive",
           "Token"
+        ],
+        "creates": [
+          "fcg1-cawthon-chaos-010"
         ]
       },
       {
@@ -1800,6 +1814,9 @@
         "abilities": [
           "Once Per Turn",
           "Token"
+        ],
+        "creates": [
+          "fcg1-cawthon-chaos-010"
         ]
       },
       {
@@ -2254,6 +2271,9 @@
         "abilities": [
           "Token",
           "Heal"
+        ],
+        "creates": [
+          "fcg1-cawthon-chaos-059"
         ]
       },
       {
@@ -3888,6 +3908,9 @@
         ],
         "abilities": [
           "Token"
+        ],
+        "creates": [
+          "fcg1-cawthon-chaos-090"
         ]
       },
       {
@@ -4708,6 +4731,10 @@
         "abilities": [
           "Once Per Turn",
           "Token"
+        ],
+        "creates": [
+          "fcg1-cawthon-chaos-121",
+          "fcg1-cawthon-chaos-122"
         ]
       },
       {
@@ -5122,6 +5149,9 @@
         ],
         "abilities": [
           "Token"
+        ],
+        "creates": [
+          "fcg1-cawthon-chaos-007"
         ]
       },
       {
@@ -5900,6 +5930,9 @@
         "abilities": [
           "Once Per Turn",
           "Token"
+        ],
+        "creates": [
+          "fcg1-cawthon-chaos-165"
         ]
       },
       {
@@ -8071,6 +8104,9 @@
         "abilities": [
           "Once Per Turn",
           "Token"
+        ],
+        "creates": [
+          "fcg1-cawthon-chaos-007"
         ]
       },
       {
@@ -8371,6 +8407,9 @@
           "Once Per Turn",
           "Aggressive",
           "Token"
+        ],
+        "creates": [
+          "fcg1-cawthon-chaos-090"
         ]
       },
       {
@@ -8453,6 +8492,9 @@
         "abilities": [
           "Once Per Turn",
           "Token"
+        ],
+        "creates": [
+          "fcg1-cawthon-chaos-007"
         ]
       },
       {
@@ -9267,6 +9309,9 @@
           "Once Per Turn",
           "Aggressive",
           "Token"
+        ],
+        "creates": [
+          "fcg1-cawthon-chaos-007"
         ]
       },
       {
@@ -9590,6 +9635,9 @@
           "Once Per Turn",
           "Aggressive",
           "Token"
+        ],
+        "creates": [
+          "fcg1-cawthon-chaos-165"
         ]
       },
       {
@@ -9813,6 +9861,9 @@
         "abilities": [
           "Once Per Turn",
           "Token"
+        ],
+        "creates": [
+          "clockwork-minireena-token-the-funtime-entourage-324"
         ]
       },
       {
@@ -10157,6 +10208,9 @@
           "Once Per Turn",
           "Token",
           "Heal"
+        ],
+        "creates": [
+          "fcg1-cawthon-chaos-059"
         ]
       },
       {
@@ -11035,6 +11089,9 @@
         ],
         "abilities": [
           "Token"
+        ],
+        "creates": [
+          "fcg1-cawthon-chaos-007"
         ]
       },
       {
@@ -11215,6 +11272,9 @@
         ],
         "abilities": [
           "Token"
+        ],
+        "creates": [
+          "glamrock-endo-token-378"
         ]
       },
       {
@@ -11861,6 +11921,9 @@
         ],
         "abilities": [
           "Token"
+        ],
+        "creates": [
+          "glitchtrap-minion-token-403"
         ]
       },
       {
@@ -13213,6 +13276,9 @@
         "abilities": [
           "Once Per Turn",
           "Token"
+        ],
+        "creates": [
+          "fcg1-cawthon-chaos-007"
         ]
       },
       {
@@ -13241,6 +13307,9 @@
         "abilities": [
           "Once Per Turn",
           "Token"
+        ],
+        "creates": [
+          "cutout-token-459"
         ]
       },
       {
@@ -13432,6 +13501,9 @@
         "abilities": [
           "Once Per Turn",
           "Token"
+        ],
+        "creates": [
+          "fcg1-cawthon-chaos-007"
         ]
       },
       {
@@ -13459,6 +13531,9 @@
         ],
         "abilities": [
           "Token"
+        ],
+        "creates": [
+          "mini-music-man-token-380"
         ]
       },
       {
@@ -13488,6 +13563,9 @@
           "Once Per Turn",
           "End of Your Turn",
           "Token"
+        ],
+        "creates": [
+          "fcg1-cawthon-chaos-059"
         ]
       },
       {
@@ -15837,6 +15915,9 @@
           "Aggressive",
           "Token",
           "Heal"
+        ],
+        "creates": [
+          "fear-phantom-token-560"
         ]
       },
       {
@@ -16304,6 +16385,9 @@
         "abilities": [
           "Once Per Turn",
           "Token"
+        ],
+        "creates": [
+          "balsa-puppet-token-577"
         ]
       },
       {
@@ -18462,6 +18546,9 @@
         ],
         "abilities": [
           "Token"
+        ],
+        "creates": [
+          "fcg1-cawthon-chaos-007"
         ]
       },
       {
@@ -18545,6 +18632,9 @@
         "abilities": [
           "Once Per Turn",
           "Token"
+        ],
+        "creates": [
+          "cupcake-movie-token-665"
         ]
       },
       {
@@ -19446,6 +19536,9 @@
         "abilities": [
           "Once Per Turn",
           "Token"
+        ],
+        "creates": [
+          "new-friend-token-700"
         ]
       },
       {
@@ -19637,6 +19730,9 @@
           "Once Per Turn",
           "End of Your Turn",
           "Token"
+        ],
+        "creates": [
+          "fcg1-cawthon-chaos-010"
         ]
       },
       {
@@ -20482,6 +20578,9 @@
         ],
         "abilities": [
           "Token"
+        ],
+        "creates": [
+          "fcg1-cawthon-chaos-010"
         ]
       },
       {
@@ -22639,12 +22738,13 @@
     }
 
     function positionDeckPreview(el, clientX, clientY) {
-      const pad = 14;
-      const w = 160;
+      const pad = 16;
+      const w = 280;
+      const h = 400;
       let left = clientX + pad;
       let top = clientY + pad;
       if (left + w > window.innerWidth - 8) left = clientX - w - pad;
-      if (top + 220 > window.innerHeight - 8) top = Math.max(8, clientY - 220);
+      if (top + h > window.innerHeight - 8) top = Math.max(8, window.innerHeight - h - 8);
       el.style.left = left + "px";
       el.style.top = top + "px";
     }
@@ -23089,7 +23189,70 @@
       });
     }
 
+    function getOrderedDeckEntries() {
+      return deckOrder
+        .filter(id => (deck[id] || 0) > 0)
+        .map(id => ({ card: CARDS.find(c => c.id === id), count: deck[id] }))
+        .filter(x => x.card);
+    }
+
+    function confirmDeckSizeForExport() {
+      const entries = Object.entries(deck).filter(([, n]) => n > 0);
+      if (!entries.length) {
+        alert("Your deck is empty. Add cards before exporting.");
+        return null;
+      }
+      let total = 0;
+      entries.forEach(([, n]) => { total += n; });
+      if (total < DECK_MIN || total > DECK_MAX) {
+        const go = confirm(
+          `Deck has ${total} cards (valid range is ${DECK_MIN}–${DECK_MAX}).\nExport anyway?`
+        );
+        if (!go) return null;
+      }
+      return total;
+    }
+
+    function downloadText(filename, text, mime) {
+      const blob = new Blob([text], { type: mime || "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    // Untap.in plain-text decklist:
+    //   1 Card Name
+    //   1x Card Name (setId)   — optional set helps matching when cards exist on Untap
+    // Paste via Decks → Create → Import / Paste Deck on https://untap.in
+    // Note: FCG cards must already be in Untap's DB (or added as custom) for names to resolve.
+    function exportUntap() {
+      const total = confirmDeckSizeForExport();
+      if (total == null) return;
+
+      const lines = getOrderedDeckEntries().map(({ card, count }) => {
+        const setId = (card.set && card.set[0]) ? card.set[0] : "";
+        // Prefer "Nx Name (set)" when we have a set; Untap accepts both forms
+        if (setId) return `${count}x ${card.name} (${setId})`;
+        return `${count}x ${card.name}`;
+      });
+
+      const header = [
+        `// ${getDeckName()}`,
+        `// FCG deck · ${total} cards · import on untap.in via Paste Deck`,
+        `// Cards must exist in Untap (or use Add Missing Card for customs)`,
+        ""
+      ];
+      const body = header.concat(lines).join("\n") + "\n";
+      downloadText(safeFileName(getDeckName()) + "_untap.txt", body, "text/plain;charset=utf-8");
+    }
+
     function exportDeck() {
+
       const entries = Object.entries(deck).filter(([, n]) => n > 0);
       if (!entries.length) {
         alert("Your deck is empty. Add cards before exporting.");
@@ -23269,7 +23432,8 @@ function openSearchHelp() {
       render();
     });
 
-    document.getElementById("exportBtn").addEventListener("click", exportDeck);
+    document.getElementById("exportTtsBtn").addEventListener("click", exportDeck);
+    document.getElementById("exportUntapBtn").addEventListener("click", exportUntap);
     document.getElementById("statsBtn").addEventListener("click", openComposition);
     document.getElementById("clearDeckBtn").addEventListener("click", () => {
       if (confirm("Clear the entire deck?")) {
