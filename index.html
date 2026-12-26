@@ -1302,6 +1302,137 @@
       color: var(--red);
     }
 
+
+    .request-edit-btn {
+      margin-left: auto;
+      padding: 9px 14px;
+      background: #b71c1c;
+      border: 1px solid #ef5350;
+      color: #fff;
+      border-radius: var(--radius);
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 2px 10px rgba(183,28,28,0.25);
+      transition: background 0.15s, transform 0.15s, box-shadow 0.15s;
+    }
+    .request-edit-btn:hover {
+      background: #d32f2f;
+      box-shadow: 0 3px 14px rgba(211,47,47,0.4);
+      transform: translateY(-1px);
+    }
+    .request-edit-btn:focus-visible,
+    .request-submit-btn:focus-visible,
+    .request-close-btn:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 3px;
+    }
+    .request-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 2200;
+      background: rgba(0,0,0,0.86);
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .request-overlay.open { display: flex; }
+    .request-box {
+      width: min(560px, 100%);
+      background: #0c080a;
+      border: 1px solid #783039;
+      border-radius: 8px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.85), 0 0 24px rgba(183,28,28,0.14);
+      overflow: hidden;
+    }
+    .request-box-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 15px 18px;
+      background: linear-gradient(90deg, #2a0d12, #160e12);
+      border-bottom: 1px solid #783039;
+    }
+    .request-box-header h2 {
+      color: #ff7777;
+      font-size: 1rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .request-close-btn {
+      border: 0;
+      background: transparent;
+      color: #d8bcbc;
+      font-size: 1.5rem;
+      line-height: 1;
+      cursor: pointer;
+      padding: 0 3px;
+    }
+    .request-close-btn:hover { color: #fff; }
+    .request-box-body { padding: 18px; }
+    .request-box-body p {
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      margin-bottom: 14px;
+    }
+    .request-box-body label {
+      display: block;
+      color: #ead8d8;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin: 13px 0 6px;
+    }
+    .request-box-body input,
+    .request-box-body textarea {
+      display: block;
+      width: 100%;
+      padding: 11px 12px;
+      background: #1c1018;
+      border: 1px solid #60303b;
+      border-radius: 5px;
+      color: var(--text);
+      font: inherit;
+      font-size: 0.9rem;
+      outline: none;
+      resize: vertical;
+    }
+    .request-box-body input:focus,
+    .request-box-body textarea:focus {
+      border-color: #e05252;
+      box-shadow: 0 0 0 2px rgba(224,82,82,0.16);
+    }
+    .request-box-body textarea { min-height: 150px; }
+    .request-form-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .request-status { color: var(--text-muted); font-size: 0.8rem; }
+    .request-status.error { color: #ff7777; }
+    .request-status.success { color: #8bd18b; }
+    .request-submit-btn {
+      padding: 10px 17px;
+      background: #b71c1c;
+      border: 1px solid #ef5350;
+      border-radius: 5px;
+      color: #fff;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .request-submit-btn:hover { background: #d32f2f; }
+    .request-submit-btn:disabled { opacity: 0.6; cursor: wait; }
+    @media (max-width: 700px) {
+      .request-edit-btn { margin-left: 0; }
+      .request-form-footer { align-items: stretch; flex-direction: column; }
+      .request-submit-btn { width: 100%; }
+    }
+
     @media (max-width: 700px) {
       .detail-panel {
         flex-direction: column;
@@ -1337,10 +1468,33 @@
       <div>Cards: <strong id="totalCards">0</strong></div>
       <div>Showing: <strong id="showingCount">0</strong></div>
     </div>
+    <button type="button" class="request-edit-btn" id="openRequestBtn">Request an Edit</button>
     <div class="search-hint" id="searchHint">
       Search: plain words · <code>"exact phrase"</code> · <code>#tag</code> (set/map/design/type/origin) · <code>[ability]</code>
     </div>
   </header>
+
+  <div class="request-overlay" id="requestOverlay" aria-hidden="true">
+    <section class="request-box" role="dialog" aria-modal="true" aria-labelledby="requestTitle">
+      <div class="request-box-header">
+        <h2 id="requestTitle">Request a Website Edit</h2>
+        <button type="button" class="request-close-btn" id="closeRequestBtn" aria-label="Close">&times;</button>
+      </div>
+      <div class="request-box-body">
+        <p>Found a missing card, outdated information, an error, or have another suggestion? Send a request below.</p>
+        <form id="requestForm">
+          <label for="requestSubject">Subject</label>
+          <input id="requestSubject" name="subject" type="text" maxlength="150" placeholder="e.g. Missing card: Freddy Fazbear" required />
+          <label for="requestBody">Body</label>
+          <textarea id="requestBody" name="body" maxlength="4000" placeholder="Describe what should be added, corrected, or changed..." required></textarea>
+          <div class="request-form-footer">
+            <span class="request-status" id="requestStatus" role="status" aria-live="polite">Please include enough detail to understand your request.</span>
+            <button type="submit" class="request-submit-btn" id="submitRequestBtn">Submit Request</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </div>
 
   <main>
     <!-- LEFT: FILTERS -->
@@ -2665,6 +2819,67 @@ function openSearchHelp() {
         closeDetail();
         closeSearchHelp();
         document.getElementById("statsOverlay").classList.remove("open");
+      }
+    });
+
+    // ========== WEBSITE EDIT REQUESTS ==========
+    const requestOverlay = document.getElementById("requestOverlay");
+    const requestForm = document.getElementById("requestForm");
+    const requestStatus = document.getElementById("requestStatus");
+    const submitRequestBtn = document.getElementById("submitRequestBtn");
+
+    function closeRequestForm() {
+      requestOverlay.classList.remove("open");
+      requestOverlay.setAttribute("aria-hidden", "true");
+    }
+
+    document.getElementById("openRequestBtn").addEventListener("click", () => {
+      requestOverlay.classList.add("open");
+      requestOverlay.setAttribute("aria-hidden", "false");
+      requestStatus.className = "request-status";
+      requestStatus.textContent = "Please include enough detail to understand your request.";
+      document.getElementById("requestSubject").focus();
+    });
+    document.getElementById("closeRequestBtn").addEventListener("click", closeRequestForm);
+    requestOverlay.addEventListener("click", event => {
+      if (event.target === requestOverlay) closeRequestForm();
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && requestOverlay.classList.contains("open")) closeRequestForm();
+    });
+
+    requestForm.addEventListener("submit", async event => {
+      event.preventDefault();
+      const subject = document.getElementById("requestSubject").value.trim();
+      const body = document.getElementById("requestBody").value.trim();
+      if (!subject || !body) {
+        requestStatus.className = "request-status error";
+        requestStatus.textContent = "Please fill in both fields.";
+        return;
+      }
+
+      submitRequestBtn.disabled = true;
+      submitRequestBtn.textContent = "Sending...";
+      requestStatus.className = "request-status";
+      requestStatus.textContent = "Sending your request...";
+      try {
+        const response = await fetch("/api/requests", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ subject, body })
+        });
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(result.error || "The request could not be sent.");
+        requestStatus.className = "request-status success";
+        requestStatus.textContent = "Request sent! Thank you for helping improve the gallery.";
+        requestForm.reset();
+        setTimeout(closeRequestForm, 1600);
+      } catch (error) {
+        requestStatus.className = "request-status error";
+        requestStatus.textContent = error.message || "Something went wrong. Please try again.";
+      } finally {
+        submitRequestBtn.disabled = false;
+        submitRequestBtn.textContent = "Submit Request";
       }
     });
 
