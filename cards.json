@@ -819,7 +819,8 @@
       "Token",
       "Heal",
       "Defender",
-      "Kill/Killed"
+      "Kill/Killed",
+      "When Played"
     ],
     "creates": [
       "fcg1-cawthon-chaos-059"
@@ -1214,7 +1215,8 @@
       "FCG1-Cawthon Chaos"
     ],
     "abilities": [
-      "Kill/Killed"
+      "Kill/Killed",
+      "When Killed"
     ]
   },
   {
@@ -1414,7 +1416,9 @@
     ],
     "abilities": [
       "Unstoppable",
-      "Scrap"
+      "Scrap",
+      "When Played",
+      "Once Per Effect a Turn"
     ]
   },
   {
@@ -1764,7 +1768,9 @@
     "abilities": [
       "Archive",
       "Kill/Killed",
-      "Wearable/Worn"
+      "Wearable/Worn",
+      "When Played",
+      "When Killed"
     ]
   },
   {
@@ -1900,7 +1906,8 @@
       "FCG1-Cawthon Chaos"
     ],
     "abilities": [
-      "Kill/Killed"
+      "Kill/Killed",
+      "When Killed"
     ]
   },
   {
@@ -1982,7 +1989,8 @@
       "FCG1-Cawthon Chaos"
     ],
     "abilities": [
-      "Kill/Killed"
+      "Kill/Killed",
+      "When Killed"
     ]
   },
   {
@@ -2009,7 +2017,8 @@
       "FCG1-Cawthon Chaos"
     ],
     "abilities": [
-      "Scrap"
+      "Scrap",
+      "When Played"
     ]
   },
   {
@@ -2036,7 +2045,9 @@
     "set": [
       "FCG1-Cawthon Chaos"
     ],
-    "abilities": []
+    "abilities": [
+      "When Played"
+    ]
   },
   {
     "id": "fcg1-cawthon-chaos-071",
@@ -2063,7 +2074,8 @@
       "FCG1-Cawthon Chaos"
     ],
     "abilities": [
-      "Scrap"
+      "Scrap",
+      "When Played"
     ]
   },
   {
@@ -2548,7 +2560,8 @@
     "abilities": [
       "Token",
       "Defender",
-      "Kill/Killed"
+      "Kill/Killed",
+      "When Killed"
     ],
     "creates": [
       "fcg1-cawthon-chaos-090"
@@ -2578,7 +2591,8 @@
       "FCG1-Cawthon Chaos"
     ],
     "abilities": [
-      "Kill/Killed"
+      "Kill/Killed",
+      "When Killed"
     ]
   },
   {
@@ -2606,7 +2620,8 @@
     ],
     "abilities": [
       "Aggressive",
-      "Start of Your Turn"
+      "Start of Your Turn",
+      "When Played"
     ]
   },
   {
@@ -2751,7 +2766,8 @@
     ],
     "abilities": [
       "Kill/Killed",
-      "Scrap"
+      "Scrap",
+      "When Played"
     ]
   },
   {
@@ -2780,7 +2796,8 @@
     "abilities": [
       "Archive",
       "Kill/Killed",
-      "Scrap"
+      "Scrap",
+      "When Played"
     ]
   },
   {
@@ -2810,7 +2827,8 @@
     "abilities": [
       "Aggressive",
       "Archive",
-      "Scrap"
+      "Scrap",
+      "When Played"
     ]
   },
   {
@@ -2843,7 +2861,8 @@
     "abilities": [
       "Archive",
       "Kill/Killed",
-      "Scrap"
+      "Scrap",
+      "When Played"
     ]
   },
   {
@@ -2871,7 +2890,8 @@
     ],
     "abilities": [
       "Heal",
-      "Scrap"
+      "Scrap",
+      "When Played"
     ]
   },
   {
@@ -3043,7 +3063,8 @@
       "FCG1-Cawthon Chaos"
     ],
     "abilities": [
-      "Kill/Killed"
+      "Kill/Killed",
+      "When Killed"
     ]
   },
   {
@@ -3072,7 +3093,8 @@
       "FCG1-Cawthon Chaos"
     ],
     "abilities": [
-      "Once Per Turn"
+      "Once Per Turn",
+      "When Played"
     ]
   },
   {
@@ -3100,7 +3122,8 @@
       "FCG1-Cawthon Chaos"
     ],
     "abilities": [
-      "Scrap"
+      "Scrap",
+      "When Played"
     ]
   },
   {
@@ -3284,7 +3307,8 @@
       "FCG1-Cawthon Chaos"
     ],
     "abilities": [
-      "Scrap"
+      "Scrap",
+      "When Played"
     ]
   },
   {
@@ -3520,7 +3544,9 @@
       "Defender",
       "Unstoppable",
       "Start of Your Turn",
-      "End of Opponent's Turn"
+      "End of Opponent's Turn",
+      "When Played",
+      "End of Either Turn"
     ]
   },
   {
@@ -3552,7 +3578,9 @@
       "Defender",
       "Unstoppable",
       "Start of Your Turn",
-      "End of Opponent's Turn"
+      "End of Opponent's Turn",
+      "When Played",
+      "End of Either Turn"
     ]
   },
   {
@@ -3582,7 +3610,8 @@
     "abilities": [
       "Archive",
       "Kill/Killed",
-      "Scrap"
+      "Scrap",
+      "When Played"
     ]
   },
   {
@@ -3610,7 +3639,8 @@
     ],
     "abilities": [
       "Archive",
-      "Scrap"
+      "Scrap",
+      "When Played"
     ]
   },
   {
@@ -3638,7 +3668,8 @@
     ],
     "abilities": [
       "Archive",
-      "Scrap"
+      "Scrap",
+      "When Played"
     ]
   },
   {
@@ -3667,7 +3698,8 @@
     "abilities": [
       "Heal",
       "Archive",
-      "Scrap"
+      "Scrap",
+      "When Played"
     ]
   },
   {
@@ -3695,7 +3727,8 @@
     ],
     "abilities": [
       "Archive",
-      "Scrap"
+      "Scrap",
+      "When Played"
     ]
   },
   {
@@ -3723,7 +3756,8 @@
     ],
     "abilities": [
       "Archive",
-      "Scrap"
+      "Scrap",
+      "When Played"
     ]
   },
   {
@@ -3752,7 +3786,8 @@
       "FCG1-Cawthon Chaos"
     ],
     "abilities": [
-      "Once Per Turn"
+      "Once Per Turn",
+      "When Played"
     ]
   },
   {
@@ -3783,7 +3818,8 @@
     "abilities": [
       "Archive",
       "Kill/Killed",
-      "Scrap"
+      "Scrap",
+      "When Played"
     ]
   },
   {
@@ -3812,7 +3848,8 @@
     ],
     "abilities": [
       "Archive",
-      "Scrap"
+      "Scrap",
+      "When Played"
     ]
   },
   {
@@ -3893,7 +3930,8 @@
     "abilities": [
       "Token",
       "Archive",
-      "Scrap"
+      "Scrap",
+      "When Played"
     ],
     "creates": [
       "fcg1-cawthon-chaos-007"
@@ -3925,7 +3963,8 @@
     ],
     "abilities": [
       "Archive",
-      "Scrap"
+      "Scrap",
+      "When Played"
     ]
   },
   {
@@ -3954,7 +3993,8 @@
     ],
     "abilities": [
       "Archive",
-      "Scrap"
+      "Scrap",
+      "When Played"
     ]
   },
   {
@@ -3983,7 +4023,8 @@
     ],
     "abilities": [
       "Archive",
-      "Scrap"
+      "Scrap",
+      "When Played"
     ]
   },
   {
@@ -4010,7 +4051,8 @@
       "FCG1-Cawthon Chaos"
     ],
     "abilities": [
-      "Scrap"
+      "Scrap",
+      "When Played"
     ]
   },
   {
@@ -4037,7 +4079,8 @@
       "FCG1-Cawthon Chaos"
     ],
     "abilities": [
-      "Scrap"
+      "Scrap",
+      "When Played"
     ]
   },
   {
@@ -4065,7 +4108,8 @@
     ],
     "abilities": [
       "Archive",
-      "Scrap"
+      "Scrap",
+      "When Played"
     ]
   },
   {
@@ -4122,7 +4166,8 @@
     ],
     "abilities": [
       "Archive",
-      "Scrap"
+      "Scrap",
+      "When Played"
     ]
   },
   {
@@ -4150,7 +4195,8 @@
     ],
     "abilities": [
       "Archive",
-      "Scrap"
+      "Scrap",
+      "When Played"
     ]
   },
   {
@@ -4178,7 +4224,8 @@
     ],
     "abilities": [
       "Kill/Killed",
-      "Scrap"
+      "Scrap",
+      "When Played"
     ]
   },
   {
@@ -4207,7 +4254,8 @@
     ],
     "abilities": [
       "Archive",
-      "Scrap"
+      "Scrap",
+      "When Played"
     ]
   },
   {
@@ -4236,7 +4284,8 @@
     ],
     "abilities": [
       "Archive",
-      "Scrap"
+      "Scrap",
+      "When Played"
     ]
   },
   {
@@ -4265,7 +4314,8 @@
     ],
     "abilities": [
       "Once Per Turn",
-      "Archive"
+      "Archive",
+      "When Played"
     ]
   },
   {
@@ -4294,7 +4344,8 @@
     ],
     "abilities": [
       "Archive",
-      "Scrap"
+      "Scrap",
+      "When Played"
     ]
   },
   {
@@ -4324,7 +4375,8 @@
     ],
     "abilities": [
       "Archive",
-      "Scrap"
+      "Scrap",
+      "When Played"
     ]
   },
   {
@@ -4654,7 +4706,8 @@
       "FCG1-Cawthon Chaos"
     ],
     "abilities": [
-      "Kill/Killed"
+      "Kill/Killed",
+      "When Killed"
     ]
   },
   {
@@ -4708,7 +4761,9 @@
     "set": [
       "FCG1-Cawthon Chaos"
     ],
-    "abilities": []
+    "abilities": [
+      "When Played"
+    ]
   },
   {
     "id": "fcg1-cawthon-chaos-164",
@@ -4881,7 +4936,8 @@
     ],
     "abilities": [
       "Once Per Turn",
-      "Kill/Killed"
+      "Kill/Killed",
+      "When Killed"
     ]
   },
   {
@@ -5049,7 +5105,8 @@
       "FCG1-Cawthon Chaos"
     ],
     "abilities": [
-      "Kill/Killed"
+      "Kill/Killed",
+      "When Killed"
     ]
   },
   {
@@ -5105,7 +5162,8 @@
     "abilities": [
       "Archive",
       "Kill/Killed",
-      "Scrap"
+      "Scrap",
+      "When Played"
     ]
   },
   {
@@ -5505,7 +5563,9 @@
     "set": [
       "FCG1-Cawthon Chaos"
     ],
-    "abilities": []
+    "abilities": [
+      "When Played"
+    ]
   },
   {
     "id": "fcg1-cawthon-chaos-193",
@@ -5884,7 +5944,8 @@
       "FCG1-Cawthon Chaos"
     ],
     "abilities": [
-      "Kill/Killed"
+      "Kill/Killed",
+      "When Killed"
     ]
   },
   {
@@ -5911,7 +5972,8 @@
       "FCG1-Cawthon Chaos"
     ],
     "abilities": [
-      "Kill/Killed"
+      "Kill/Killed",
+      "When Killed"
     ]
   },
   {
@@ -5967,7 +6029,9 @@
       "FCG1-Cawthon Chaos"
     ],
     "abilities": [
-      "Scrap"
+      "Scrap",
+      "When Played",
+      "During Either Turn"
     ]
   },
   {
@@ -6023,7 +6087,8 @@
       "FCG1-Cawthon Chaos"
     ],
     "abilities": [
-      "Once Per Turn"
+      "Once Per Turn",
+      "During Either Turn"
     ]
   },
   {
@@ -6050,7 +6115,8 @@
       "FCG1-Cawthon Chaos"
     ],
     "abilities": [
-      "Once Per Turn"
+      "Once Per Turn",
+      "During Either Turn"
     ]
   },
   {
@@ -6129,7 +6195,8 @@
     ],
     "abilities": [
       "Archive",
-      "Persistent"
+      "Persistent",
+      "When Played"
     ]
   },
   {
@@ -6278,7 +6345,8 @@
       "FCG1-Cawthon Chaos"
     ],
     "abilities": [
-      "Persistent"
+      "Persistent",
+      "End of Either Turn"
     ]
   },
   {
@@ -6411,7 +6479,8 @@
       "Unstoppable",
       "Kill/Killed",
       "Requirement",
-      "Wearable/Worn"
+      "Wearable/Worn",
+      "When Played"
     ]
   },
   {
@@ -6570,7 +6639,8 @@
     "abilities": [
       "Persistent",
       "Retired",
-      "Requirement"
+      "Requirement",
+      "Start of Either Turn"
     ]
   },
   {
@@ -6626,7 +6696,8 @@
     ],
     "abilities": [
       "Once Per Turn",
-      "Kill/Killed"
+      "Kill/Killed",
+      "When Killed"
     ]
   },
   {
@@ -6880,7 +6951,8 @@
       "FCG1-Cawthon Chaos"
     ],
     "abilities": [
-      "Kill/Killed"
+      "Kill/Killed",
+      "When Killed"
     ]
   },
   {
@@ -6995,7 +7067,8 @@
       "Once Per Turn",
       "Heal",
       "Defender",
-      "Kill/Killed"
+      "Kill/Killed",
+      "When Killed"
     ]
   },
   {
@@ -7023,7 +7096,8 @@
     ],
     "abilities": [
       "Aggressive",
-      "Start of Your Turn"
+      "Start of Your Turn",
+      "When Played"
     ]
   },
   {
@@ -7203,7 +7277,8 @@
       "FCG2-Viral Infection-00x"
     ],
     "abilities": [
-      "Kill/Killed"
+      "Kill/Killed",
+      "When Killed"
     ]
   },
   {
@@ -7231,7 +7306,8 @@
       "FCG2-Viral Infection-00x"
     ],
     "abilities": [
-      "Kill/Killed"
+      "Kill/Killed",
+      "When Killed"
     ]
   },
   {
@@ -7259,7 +7335,8 @@
       "FCG2-Viral Infection-00x"
     ],
     "abilities": [
-      "Kill/Killed"
+      "Kill/Killed",
+      "When Killed"
     ]
   },
   {
@@ -7288,7 +7365,8 @@
     ],
     "abilities": [
       "Aggressive",
-      "Kill/Killed"
+      "Kill/Killed",
+      "When Killed"
     ]
   },
   {
@@ -7719,7 +7797,8 @@
       "FCG2-Viral Infection-00x"
     ],
     "abilities": [
-      "Kill/Killed"
+      "Kill/Killed",
+      "When Killed"
     ]
   },
   {
@@ -7747,7 +7826,8 @@
     ],
     "abilities": [
       "Once Per Turn",
-      "Kill/Killed"
+      "Kill/Killed",
+      "When Killed"
     ]
   },
   {
@@ -7774,7 +7854,9 @@
     "set": [
       "FCG2-Viral Infection-00x"
     ],
-    "abilities": []
+    "abilities": [
+      "When Played"
+    ]
   },
   {
     "id": "shadow-dreadbear-dark-jack-o-fredbear-284",
@@ -7827,7 +7909,9 @@
       "FCG2-Viral Infection-00x"
     ],
     "abilities": [
-      "Unstoppable"
+      "Unstoppable",
+      "When Played",
+      "Once Per Effect a Turn"
     ]
   },
   {
@@ -7911,7 +7995,8 @@
     ],
     "abilities": [
       "Archive",
-      "Scrap"
+      "Scrap",
+      "When Played"
     ]
   },
   {
@@ -7967,7 +8052,8 @@
     ],
     "abilities": [
       "Archive",
-      "Scrap"
+      "Scrap",
+      "When Played"
     ]
   },
   {
@@ -8295,7 +8381,8 @@
     ],
     "abilities": [
       "Aggressive",
-      "Unstoppable"
+      "Unstoppable",
+      "End of Either Turn"
     ]
   },
   {
@@ -8786,7 +8873,8 @@
     "abilities": [
       "Once Per Turn",
       "Heal",
-      "Requirement"
+      "Requirement",
+      "When Played"
     ]
   },
   {
@@ -8814,7 +8902,9 @@
     "set": [
       "FCG2-Viral Infection-00x"
     ],
-    "abilities": []
+    "abilities": [
+      "When Played"
+    ]
   },
   {
     "id": "8-bit-baby-llc-321",
@@ -8841,7 +8931,8 @@
       "FCG2-Viral Infection-00x"
     ],
     "abilities": [
-      "Archive"
+      "Archive",
+      "When Played"
     ]
   },
   {
@@ -8870,7 +8961,8 @@
     ],
     "abilities": [
       "Scrap",
-      "Once Per Either Turn"
+      "Once Per Either Turn",
+      "End of Either Turn"
     ]
   },
   {
@@ -9037,7 +9129,8 @@
       "FCG2-Viral Infection-00x"
     ],
     "abilities": [
-      "Archive"
+      "Archive",
+      "When Played"
     ]
   },
   {
@@ -9116,7 +9209,9 @@
     "set": [
       "FCG2-Viral Infection-00x"
     ],
-    "abilities": []
+    "abilities": [
+      "When Played"
+    ]
   },
   {
     "id": "liberty-chica-332",
@@ -9142,7 +9237,9 @@
     "set": [
       "FCG2-Viral Infection-00x"
     ],
-    "abilities": []
+    "abilities": [
+      "When Played"
+    ]
   },
   {
     "id": "piranha-plushtrap-the-nightmare-from-the-deep-333",
@@ -9397,7 +9494,8 @@
     ],
     "abilities": [
       "Kill/Killed",
-      "Scrap"
+      "Scrap",
+      "When Killed"
     ]
   },
   {
@@ -9713,7 +9811,8 @@
     ],
     "abilities": [
       "Kill/Killed",
-      "Scrap"
+      "Scrap",
+      "During Either Turn"
     ]
   },
   {
@@ -9771,7 +9870,8 @@
     ],
     "abilities": [
       "Retired",
-      "Scrap"
+      "Scrap",
+      "When Played"
     ]
   },
   {
@@ -10361,7 +10461,8 @@
       "FCG2-Viral Infection-00x"
     ],
     "abilities": [
-      "Upon Virus"
+      "Upon Virus",
+      "When Played"
     ]
   },
   {
@@ -10497,7 +10598,8 @@
     ],
     "abilities": [
       "Retired",
-      "Kill/Killed"
+      "Kill/Killed",
+      "When Killed"
     ]
   },
   {
@@ -10576,7 +10678,8 @@
       "FCG2-Viral Infection-00x"
     ],
     "abilities": [
-      "Upon Virus"
+      "Upon Virus",
+      "When Played"
     ]
   },
   {
@@ -10658,7 +10761,8 @@
       "FCG2-Viral Infection-00x"
     ],
     "abilities": [
-      "Upon Virus"
+      "Upon Virus",
+      "When Played"
     ]
   },
   {
@@ -10741,7 +10845,8 @@
     ],
     "abilities": [
       "Kill/Killed",
-      "Upon Virus"
+      "Upon Virus",
+      "When Played"
     ]
   },
   {
@@ -11082,7 +11187,8 @@
       "FCG2-Viral Infection-00x"
     ],
     "abilities": [
-      "Token"
+      "Token",
+      "When Played"
     ],
     "creates": [
       "glitchtrap-minion-token-403"
@@ -11441,7 +11547,9 @@
     "set": [
       "FCG2-Viral Infection-00x"
     ],
-    "abilities": []
+    "abilities": [
+      "During Either Turn"
+    ]
   },
   {
     "id": "fazblaster-417",
@@ -11895,7 +12003,9 @@
     "set": [
       "FCG2-Viral Infection-00x"
     ],
-    "abilities": []
+    "abilities": [
+      "When Played"
+    ]
   },
   {
     "id": "ruined-sun-435",
@@ -12039,7 +12149,8 @@
     "abilities": [
       "Once Per Turn",
       "Archive",
-      "End of Opponent's Turn"
+      "End of Opponent's Turn",
+      "When Played"
     ]
   },
   {
@@ -12119,7 +12230,8 @@
       "FCG2-Viral Infection-00x"
     ],
     "abilities": [
-      "Requirement"
+      "Requirement",
+      "When Played"
     ]
   },
   {
@@ -12764,7 +12876,8 @@
     ],
     "abilities": [
       "Token",
-      "Giant"
+      "Giant",
+      "When Played"
     ],
     "creates": [
       "mini-music-man-token-380"
@@ -13383,7 +13496,9 @@
     "set": [
       "FCG3-Twisted Tales-00x"
     ],
-    "abilities": []
+    "abilities": [
+      "When Played"
+    ]
   },
   {
     "id": "bonnie-novels-491",
@@ -13722,7 +13837,8 @@
     ],
     "abilities": [
       "Once Per Turn",
-      "Kill/Killed"
+      "Kill/Killed",
+      "When Killed"
     ]
   },
   {
@@ -13999,7 +14115,8 @@
     ],
     "abilities": [
       "Aggressive",
-      "End of Your Turn"
+      "End of Your Turn",
+      "When Played"
     ]
   },
   {
@@ -14145,7 +14262,8 @@
     "abilities": [
       "Retired",
       "Kill/Killed",
-      "Wearable/Worn"
+      "Wearable/Worn",
+      "When Played"
     ]
   },
   {
@@ -14202,7 +14320,8 @@
     ],
     "abilities": [
       "Archive",
-      "Scrap"
+      "Scrap",
+      "When Played"
     ]
   },
   {
@@ -14260,7 +14379,8 @@
     ],
     "abilities": [
       "Archive",
-      "Start of Your Turn"
+      "Start of Your Turn",
+      "When Played"
     ]
   },
   {
@@ -14351,7 +14471,8 @@
     ],
     "abilities": [
       "Archive",
-      "Start of Your Turn"
+      "Start of Your Turn",
+      "When Played"
     ]
   },
   {
@@ -14379,7 +14500,8 @@
     ],
     "abilities": [
       "Archive",
-      "Start of Your Turn"
+      "Start of Your Turn",
+      "When Played"
     ]
   },
   {
@@ -14407,7 +14529,8 @@
     ],
     "abilities": [
       "Archive",
-      "Start of Your Turn"
+      "Start of Your Turn",
+      "When Played"
     ]
   },
   {
@@ -14435,7 +14558,8 @@
     ],
     "abilities": [
       "Archive",
-      "Start of Your Turn"
+      "Start of Your Turn",
+      "When Played"
     ]
   },
   {
@@ -14464,7 +14588,9 @@
     ],
     "abilities": [
       "Once Per Turn",
-      "Kill/Killed"
+      "Kill/Killed",
+      "When Played",
+      "When Killed"
     ]
   },
   {
@@ -14492,7 +14618,8 @@
     ],
     "abilities": [
       "Kill/Killed",
-      "Scrap"
+      "Scrap",
+      "During Either Turn"
     ]
   },
   {
@@ -14863,7 +14990,8 @@
     "abilities": [
       "Once Per Turn",
       "Kill/Killed",
-      "Agony"
+      "Agony",
+      "End of Either Turn"
     ]
   },
   {
@@ -14943,7 +15071,9 @@
     "set": [
       "FCG3-Twisted Tales-00x"
     ],
-    "abilities": []
+    "abilities": [
+      "When Played"
+    ]
   },
   {
     "id": "agonized-funtime-freddy-548",
@@ -14970,7 +15100,8 @@
     ],
     "abilities": [
       "Once Per Turn",
-      "Agony"
+      "Agony",
+      "When Played"
     ]
   },
   {
@@ -14999,7 +15130,8 @@
     "abilities": [
       "Once Per Turn",
       "Archive",
-      "Agony"
+      "Agony",
+      "When Played"
     ]
   },
   {
@@ -15029,7 +15161,8 @@
     "abilities": [
       "Archive",
       "Agony",
-      "Start of Your Turn"
+      "Start of Your Turn",
+      "When Played"
     ]
   },
   {
@@ -15115,7 +15248,8 @@
     "abilities": [
       "Kill/Killed",
       "Agony",
-      "Start of Your Turn"
+      "Start of Your Turn",
+      "When Played"
     ]
   },
   {
@@ -15174,7 +15308,8 @@
       "End of Your Turn",
       "Retired",
       "Kill/Killed",
-      "Agony"
+      "Agony",
+      "When Killed"
     ]
   },
   {
@@ -15352,7 +15487,8 @@
     ],
     "abilities": [
       "Kill/Killed",
-      "Agony"
+      "Agony",
+      "When Played"
     ]
   },
   {
@@ -15409,7 +15545,8 @@
     "abilities": [
       "Kill/Killed",
       "Agony",
-      "Start of Your Turn"
+      "Start of Your Turn",
+      "When Played"
     ]
   },
   {
@@ -15557,7 +15694,8 @@
     ],
     "abilities": [
       "Once Per Turn",
-      "Agony"
+      "Agony",
+      "When Played"
     ]
   },
   {
@@ -15587,7 +15725,8 @@
     "abilities": [
       "Kill/Killed",
       "Requirement",
-      "Agony"
+      "Agony",
+      "When Played"
     ]
   },
   {
@@ -15776,7 +15915,8 @@
     "abilities": [
       "Retired",
       "Kill/Killed",
-      "Agony"
+      "Agony",
+      "When Killed"
     ]
   },
   {
@@ -15960,7 +16100,8 @@
     ],
     "abilities": [
       "Once Per Turn",
-      "Agony"
+      "Agony",
+      "When Played"
     ]
   },
   {
@@ -16023,7 +16164,9 @@
     ],
     "abilities": [
       "Kill/Killed",
-      "Agony"
+      "Agony",
+      "When Played",
+      "When Killed"
     ]
   },
   {
@@ -16052,7 +16195,8 @@
     ],
     "abilities": [
       "Kill/Killed",
-      "Agony"
+      "Agony",
+      "When Played"
     ]
   },
   {
@@ -16109,7 +16253,8 @@
     ],
     "abilities": [
       "Once Per Turn",
-      "Heal"
+      "Heal",
+      "When Played"
     ]
   },
   {
@@ -16163,7 +16308,9 @@
     "set": [
       "FCG3-Twisted Tales-00x"
     ],
-    "abilities": []
+    "abilities": [
+      "When Played"
+    ]
   },
   {
     "id": "eleanor-beautiful-form-589",
@@ -16363,7 +16510,8 @@
     ],
     "abilities": [
       "Once Per Turn",
-      "Kill/Killed"
+      "Kill/Killed",
+      "When Played"
     ]
   },
   {
@@ -17091,7 +17239,8 @@
     "abilities": [
       "End of Your Turn",
       "Kill/Killed",
-      "Wearable/Worn"
+      "Wearable/Worn",
+      "When Played"
     ]
   },
   {
@@ -17202,7 +17351,8 @@
       "FCG3-Twisted Tales-00x"
     ],
     "abilities": [
-      "Aggressive"
+      "Aggressive",
+      "When Played"
     ]
   },
   {
@@ -17258,7 +17408,8 @@
     ],
     "abilities": [
       "Defender",
-      "Kill/Killed"
+      "Kill/Killed",
+      "When Killed"
     ]
   },
   {
@@ -17315,7 +17466,8 @@
     ],
     "abilities": [
       "Once Per Turn",
-      "Kill/Killed"
+      "Kill/Killed",
+      "When Killed"
     ]
   },
   {
@@ -17372,7 +17524,8 @@
     ],
     "abilities": [
       "Once Per Turn",
-      "Kill/Killed"
+      "Kill/Killed",
+      "When Killed"
     ]
   },
   {
@@ -17484,7 +17637,8 @@
     ],
     "abilities": [
       "Once Per Turn",
-      "Archive"
+      "Archive",
+      "When Played"
     ]
   },
   {
@@ -17512,7 +17666,8 @@
     ],
     "abilities": [
       "Kill/Killed",
-      "Scrap"
+      "Scrap",
+      "When Killed"
     ]
   },
   {
@@ -17540,7 +17695,8 @@
       "FCG3-Twisted Tales-00x"
     ],
     "abilities": [
-      "Once Per Turn"
+      "Once Per Turn",
+      "When Played"
     ]
   },
   {
@@ -17650,7 +17806,9 @@
     ],
     "abilities": [
       "Archive",
-      "Kill/Killed"
+      "Kill/Killed",
+      "When Played",
+      "When Killed"
     ]
   },
   {
@@ -17707,7 +17865,8 @@
       "FCG3-Twisted Tales-00x"
     ],
     "abilities": [
-      "Once Per Turn"
+      "Once Per Turn",
+      "When Played"
     ]
   },
   {
@@ -17845,7 +18004,8 @@
       "FCG3-Twisted Tales-00x"
     ],
     "abilities": [
-      "Once Per Turn"
+      "Once Per Turn",
+      "When Played"
     ]
   },
   {
@@ -18466,7 +18626,8 @@
       "FCG3-Twisted Tales-00x"
     ],
     "abilities": [
-      "Archive"
+      "Archive",
+      "When Played"
     ]
   },
   {
@@ -18494,7 +18655,8 @@
       "FCG3-Twisted Tales-00x"
     ],
     "abilities": [
-      "Archive"
+      "Archive",
+      "When Played"
     ]
   },
   {
@@ -18548,7 +18710,9 @@
       "FCG3-Twisted Tales-00x"
     ],
     "abilities": [
-      "Kill/Killed"
+      "Kill/Killed",
+      "When Played",
+      "When Killed"
     ]
   },
   {
@@ -18655,7 +18819,8 @@
       "FCG3-Twisted Tales-00x"
     ],
     "abilities": [
-      "Once Per Turn"
+      "Once Per Turn",
+      "When Played"
     ]
   },
   {
@@ -19040,7 +19205,8 @@
       "FCG4-Enter the Fazverse-00x"
     ],
     "abilities": [
-      "Kill/Killed"
+      "Kill/Killed",
+      "When Played"
     ]
   },
   {
@@ -19128,7 +19294,8 @@
       "Token",
       "Retired",
       "Defender",
-      "Kill/Killed"
+      "Kill/Killed",
+      "When Killed"
     ],
     "creates": [
       "new-friend-token-700"
@@ -19160,7 +19327,8 @@
     ],
     "abilities": [
       "Defender",
-      "Kill/Killed"
+      "Kill/Killed",
+      "When Killed"
     ]
   },
   {
@@ -19186,7 +19354,9 @@
     "set": [
       "FCG4-Enter the Fazverse-00x"
     ],
-    "abilities": []
+    "abilities": [
+      "When Played"
+    ]
   },
   {
     "id": "golden-freddy-but-he-s-on-vacation-in-san-francisco-702",
@@ -19447,7 +19617,9 @@
     "set": [
       "FCG4-Enter the Fazverse-00x"
     ],
-    "abilities": []
+    "abilities": [
+      "When Played"
+    ]
   },
   {
     "id": "jasper-baur-711",
@@ -19473,7 +19645,8 @@
       "FCG4-Enter the Fazverse-00x"
     ],
     "abilities": [
-      "Kill/Killed"
+      "Kill/Killed",
+      "When Played"
     ]
   },
   {
@@ -19500,7 +19673,8 @@
       "FCG4-Enter the Fazverse-00x"
     ],
     "abilities": [
-      "Heal"
+      "Heal",
+      "When Played"
     ]
   },
   {
@@ -19526,7 +19700,9 @@
     "set": [
       "FCG4-Enter the Fazverse-00x"
     ],
-    "abilities": []
+    "abilities": [
+      "When Played"
+    ]
   },
   {
     "id": "the-marigold-amalgam-714",
@@ -19555,7 +19731,8 @@
     ],
     "abilities": [
       "Archive",
-      "Kill/Killed"
+      "Kill/Killed",
+      "When Played"
     ]
   },
   {
@@ -19581,7 +19758,9 @@
     "set": [
       "FCG4-Enter the Fazverse-00x"
     ],
-    "abilities": []
+    "abilities": [
+      "When Played"
+    ]
   },
   {
     "id": "bethany-delany-716",
@@ -19606,7 +19785,9 @@
     "set": [
       "FCG4-Enter the Fazverse-00x"
     ],
-    "abilities": []
+    "abilities": [
+      "When Played"
+    ]
   },
   {
     "id": "bizarre-happiest-day-717",
@@ -19922,7 +20103,8 @@
       "FCG4-Enter the Fazverse-00x"
     ],
     "abilities": [
-      "Kill/Killed"
+      "Kill/Killed",
+      "When Killed"
     ]
   },
   {
@@ -20120,7 +20302,9 @@
     ],
     "abilities": [
       "Kill/Killed",
-      "Wearable/Worn"
+      "Wearable/Worn",
+      "When Played",
+      "When Killed"
     ]
   },
   {
@@ -20298,7 +20482,8 @@
       "FCG4-Enter the Fazverse-00x"
     ],
     "abilities": [
-      "Retired"
+      "Retired",
+      "When Played"
     ]
   },
   {
@@ -20384,7 +20569,8 @@
       "FCG4-Enter the Fazverse-00x"
     ],
     "abilities": [
-      "Twice Per Turn"
+      "Twice Per Turn",
+      "When Played"
     ]
   },
   {
@@ -20562,7 +20748,8 @@
       "Once Per Turn",
       "Retired",
       "Kill/Killed",
-      "Agony"
+      "Agony",
+      "When Killed"
     ]
   },
   {
@@ -20594,7 +20781,8 @@
       "Once Per Turn",
       "Retired",
       "Kill/Killed",
-      "Agony"
+      "Agony",
+      "When Killed"
     ]
   },
   {
@@ -20627,7 +20815,8 @@
       "Once Per Turn",
       "Defender",
       "Kill/Killed",
-      "Agony"
+      "Agony",
+      "When Killed"
     ]
   },
   {
@@ -20660,7 +20849,8 @@
       "Once Per Turn",
       "Heal",
       "Kill/Killed",
-      "Agony"
+      "Agony",
+      "When Killed"
     ]
   },
   {
@@ -20743,7 +20933,8 @@
     ],
     "abilities": [
       "Kill/Killed",
-      "Start of Your Turn"
+      "Start of Your Turn",
+      "When Played"
     ]
   },
   {
@@ -20966,7 +21157,8 @@
     "abilities": [
       "Kill/Killed",
       "Scrap",
-      "Requirement"
+      "Requirement",
+      "When Killed"
     ]
   },
   {
@@ -21131,7 +21323,9 @@
     "set": [
       "FCG5-All That's Remembered-00x"
     ],
-    "abilities": []
+    "abilities": [
+      "When Played"
+    ]
   },
   {
     "id": "blank-costume-mimic-772",
@@ -21213,7 +21407,8 @@
       "FCG5-All That's Remembered-00x"
     ],
     "abilities": [
-      "Kill/Killed"
+      "Kill/Killed",
+      "When Killed"
     ]
   },
   {
@@ -21242,7 +21437,8 @@
     "abilities": [
       "Once Per Turn",
       "Heal",
-      "Kill/Killed"
+      "Kill/Killed",
+      "When Killed"
     ]
   },
   {
@@ -21408,7 +21604,8 @@
       "FCG5-All That's Remembered-00x"
     ],
     "abilities": [
-      "Wearable/Worn"
+      "Wearable/Worn",
+      "When Played"
     ]
   },
   {
@@ -21831,7 +22028,8 @@
       "FCG5-All That's Remembered-00x"
     ],
     "abilities": [
-      "Start of Your Turn"
+      "Start of Your Turn",
+      "When Played"
     ]
   },
   {
@@ -21859,7 +22057,8 @@
       "FCG5-All That's Remembered-00x"
     ],
     "abilities": [
-      "Start of Your Turn"
+      "Start of Your Turn",
+      "When Played"
     ]
   },
   {
@@ -21974,7 +22173,8 @@
       "FCGX-Promo"
     ],
     "abilities": [
-      "Archive"
+      "Archive",
+      "When Played"
     ]
   },
   {
@@ -22029,7 +22229,8 @@
     ],
     "abilities": [
       "Archive",
-      "Scrap"
+      "Scrap",
+      "When Played"
     ]
   },
   {

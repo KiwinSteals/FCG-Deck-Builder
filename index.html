@@ -1491,12 +1491,14 @@
       let text = escapeCardText(value);
       const highlighted = [
         /\bOnce\s+Per\s+(?:Every\s+Other\s+|Either\s+)?Turn\s*:/gi,
+        /\bOnce\s+Per\s+Effect\s+a\s+Turn\s*:/gi,
         /\bTwice\s+Per\s+Turn\s*:/gi,
-        /\bEnd\s+of\s+Your\s+Turn\s*:/gi,
-        /\bStart\s+of\s+Your\s+Turn\s*:/gi,
-        /\b(?:Start|End)\s+of\s+(?:Your\s+)?Opponent['’]s\s+Turn\s*:/gi,
         /\bWhen\s+Played\s*:/gi,
-        /\bWhen\s+Killed\s*:/gi
+        /\bWhen\s+Killed(?:\s+By\s+Fighting)?\s*:/gi,
+        /\bEnd\s+of\s+(?:Your\s+|Either\s+)?Turn\s*:/gi,
+        /\bStart\s+of\s+(?:Your\s+|Either\s+)?Turn\s*:/gi,
+        /\b(?:Start|End)\s+of\s+(?:Your\s+)?Opponent['’]s\s+Turn\s*:/gi,
+        /\bDuring\s+Either\s+Turn\s*:/gi
       ];
       for (const pattern of highlighted) {
         text = text.replace(pattern, match => `<mark class="keyword-highlight">${match}</mark>`);
