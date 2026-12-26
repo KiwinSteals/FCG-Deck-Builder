@@ -1494,7 +1494,9 @@
         /\bTwice\s+Per\s+Turn\s*:/gi,
         /\bEnd\s+of\s+Your\s+Turn\s*:/gi,
         /\bStart\s+of\s+Your\s+Turn\s*:/gi,
-        /\b(?:Start|End)\s+of\s+(?:Your\s+)?Opponent['’]s\s+Turn\s*:/gi
+        /\b(?:Start|End)\s+of\s+(?:Your\s+)?Opponent['’]s\s+Turn\s*:/gi,
+        /\bWhen\s+Played\s*:/gi,
+        /\bWhen\s+Killed\s*:/gi
       ];
       for (const pattern of highlighted) {
         text = text.replace(pattern, match => `<mark class="keyword-highlight">${match}</mark>`);
