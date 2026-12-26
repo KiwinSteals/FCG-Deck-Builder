@@ -1246,6 +1246,32 @@
       margin-bottom: 14px;
     }
 
+
+    .keyword-highlight {
+      background: #ffe08a;
+      color: #241900;
+      border-radius: 3px;
+      padding: 0 2px;
+      font-weight: 800;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+    .condition-purple {
+      background: #d9c5ff;
+      color: #24113f;
+      border-radius: 3px;
+      padding: 0 2px;
+      font-weight: 700;
+    }
+    .condition-gold {
+      background: #ffe08a;
+      color: #241900;
+      border-radius: 3px;
+      padding: 0 2px;
+      font-weight: 700;
+    }
+    .keyword-italic { font-style: italic; font-weight: 600; }
+
     .detail-info .detail-text {
       white-space: pre-wrap;
       line-height: 1.5;
@@ -1453,6 +1479,37 @@
       "0%", "10%", "20%", "30%", "40%", "50%", "60%", "70%", "80%", "90%", "100%",
       "NULL", "-10%", "-90%"
     ];
+
+    // Safely format card rules text: timing conditions are highlighted and glossary keywords italicized.
+    function escapeCardText(value) {
+      return String(value ?? "").replace(/[&<>"']/g, ch => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;"
+      })[ch]);
+    }
+
+    function formatCardText(value) {
+      let text = escapeCardText(value);
+      const highlighted = [
+        /\bOnce\s+Per\s+(?:Every\s+Other\s+|Either\s+)?Turn\s*:/gi,
+        /\bTwice\s+Per\s+Turn\s*:/gi,
+        /\bEnd\s+of\s+Your\s+Turn\s*:/gi,
+        /\bStart\s+of\s+Your\s+Turn\s*:/gi,
+        /\b(?:Start|End)\s+of\s+(?:Your\s+)?Opponent['’]s\s+Turn\s*:/gi
+      ];
+      for (const pattern of highlighted) {
+        text = text.replace(pattern, match => `<mark class="keyword-highlight">${match}</mark>`);
+      }
+      text = text.replace(/\bUpon\s+Virus\s*:/gi, match => `<mark class="condition-purple">${match}</mark>`);
+      text = text.replace(/\bWith\s+Light\s*:/gi, match => `<mark class="condition-gold">${match}</mark>`);
+      const italicTerms = [
+        "Archive", "Persistent", "Aggressive", "Retired", "Defender", "Unstoppable",
+        "Killed", "Kill", "Scrap", "Augment", "Requirement", "Wearable", "Worn",
+        "Giant", "Agony"
+      ];
+      const italicPattern = new RegExp(`\\b(${italicTerms.join("|")})\\b`, "gi");
+      text = text.replace(italicPattern, match => `<em class="keyword-italic">${match}</em>`);
+      return text;
+    }
 
     const JP_OPTIONS = ["-1", "0", "1", "2", "3", "4", "5", "6", "7", "X"];
 
@@ -1847,7 +1904,7 @@
           <span class="stars ${card.rarity === "null" ? "hollow" : ""}">${rarityStars(card.rarity)}</span>
           ${(card.origin && card.origin[0]) ? " · " + card.origin[0] : ""}
         </div>
-        <div class="detail-text">${card.text || ""}</div>
+        <div class="detail-text">${formatCardText(card.text || "")}</div>
         <div class="detail-tags">${tax.map(t =>
           `<span class="mini-tag ${t.startsWith("[") ? "ability" : ""}">${t}</span>`
         ).join("")}</div>
@@ -2068,7 +2125,7 @@
       tooltip.innerHTML = `
         <h3>${card.name}</h3>
         <div>${card.cost} · JP ${card.jp} · <span class="stars ${card.rarity === "null" ? "hollow" : ""}">${rarityStars(card.rarity)}</span></div>
-        <div class="oracle">${card.text || ""}</div>
+        <div class="oracle">${formatCardText(card.text || "")}</div>
         <div class="tags">${tax.map(t =>
           `<span class="mini-tag ${t.startsWith("[") ? "ability" : ""}">${t}</span>`
         ).join("")}</div>
