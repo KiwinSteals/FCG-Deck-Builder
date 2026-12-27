@@ -549,6 +549,51 @@
       outline: none;
     }
 
+
+    .collection-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 12px 0 16px;
+      padding: 10px 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+    .pagination-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .pagination-controls button,
+    .paging-toggle {
+      background: var(--bg-card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 7px 11px;
+      cursor: pointer;
+      font: inherit;
+    }
+    .pagination-controls button:hover:not(:disabled),
+    .paging-toggle:hover { border-color: var(--accent); }
+    .pagination-controls button:disabled {
+      opacity: .4;
+      cursor: not-allowed;
+    }
+    .pagination-controls .page-number.active {
+      background: var(--accent);
+      color: #17120a;
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+    .page-status { color: var(--muted, #aaa); font-size: .85rem; }
+    .card-grid.no-paging { margin-bottom: 4px; }
+
     .card-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
@@ -1533,6 +1578,17 @@
           <option value="rarity">Rarity</option>
         </select>
       </div>
+      <div class="collection-controls">
+        <button type="button" class="paging-toggle" id="pagingToggle" aria-pressed="true">Paging: On</button>
+        <span class="page-status" id="pageStatus">Page 1</span>
+        <div class="pagination-controls" id="paginationControls" aria-label="Collection pages">
+          <button type="button" id="firstPageBtn" aria-label="First page">«</button>
+          <button type="button" id="prevPageBtn">Previous</button>
+          <span id="pageNumbers"></span>
+          <button type="button" id="nextPageBtn">Next</button>
+          <button type="button" id="lastPageBtn" aria-label="Last page">»</button>
+        </div>
+      </div>
       <div class="card-grid" id="cardGrid"></div>
       <div class="empty-state" id="emptyState" style="display:none;">
         <div style="font-size:2rem;">🃏</div>
@@ -1706,6 +1762,12 @@
     let activeRarities = new Set();
     let searchQuery = "";
     let sortBy = "set-id";
+    const CARDS_PER_PAGE = 60;
+    let currentPage = 1;
+    let pagingEnabled = (() => {
+      try { return localStorage.getItem("fcgPagingEnabled") !== "false"; }
+      catch (_) { return true; }
+    })();
     let easyMode = false;
     let easyFilters = {
       set: "", rarity: "", cost: "", jp: "", map: "", design: "", type: "", origin: ""
@@ -1927,6 +1989,7 @@
           const v = chip.dataset.val;
           if (activeSet.has(v)) activeSet.delete(v);
           else activeSet.add(v);
+          currentPage = 1;
           onToggle();
         });
       });
@@ -1936,6 +1999,53 @@
       makeChipGroup("costFilters", COST_OPTIONS, activeCosts, render);
       makeChipGroup("jpFilters", JP_OPTIONS, activeJPs, render);
       makeChipGroup("rarityFilters", ["1", "2", "3", "4", "null"], activeRarities, render, rarityChipLabel);
+    }
+
+    function renderPagination(totalCards) {
+      const totalPages = Math.max(1, Math.ceil(totalCards / CARDS_PER_PAGE));
+      currentPage = Math.min(Math.max(1, currentPage), totalPages);
+
+      const controls = document.getElementById("paginationControls");
+      const numbers = document.getElementById("pageNumbers");
+      const status = document.getElementById("pageStatus");
+      const toggle = document.getElementById("pagingToggle");
+
+      toggle.textContent = `Paging: ${pagingEnabled ? "On" : "Off"}`;
+      toggle.setAttribute("aria-pressed", String(pagingEnabled));
+      controls.style.display = pagingEnabled && totalPages > 1 ? "flex" : "none";
+      status.textContent = pagingEnabled
+        ? `Page ${currentPage} of ${totalPages} · ${Math.min(CARDS_PER_PAGE, totalCards)} per page`
+        : `Showing all ${totalCards} cards`;
+
+      const buttons = [
+        ["firstPageBtn", 1],
+        ["prevPageBtn", Math.max(1, currentPage - 1)],
+        ["nextPageBtn", Math.min(totalPages, currentPage + 1)],
+        ["lastPageBtn", totalPages]
+      ];
+      buttons.forEach(([id, page]) => {
+        const button = document.getElementById(id);
+        button.disabled = currentPage === page;
+        button.onclick = () => { currentPage = page; renderLibrary(); };
+      });
+
+      if (pagingEnabled && totalPages > 1) {
+        const start = Math.max(1, Math.min(currentPage - 2, totalPages - 4));
+        const end = Math.min(totalPages, start + 4);
+        numbers.innerHTML = Array.from({ length: end - start + 1 }, (_, i) => {
+          const page = start + i;
+          return `<button type="button" class="page-number ${page === currentPage ? "active" : ""}"
+                    data-page="${page}" ${page === currentPage ? 'aria-current="page"' : ""}>${page}</button>`;
+        }).join("");
+        numbers.querySelectorAll("button").forEach(button => {
+          button.addEventListener("click", () => {
+            currentPage = Number(button.dataset.page);
+            renderLibrary();
+          });
+        });
+      } else {
+        numbers.innerHTML = "";
+      }
     }
 
     function renderLibrary() {
@@ -1948,6 +2058,8 @@
       document.getElementById("filteredLabel").textContent =
         filtered.length !== CARDS.length ? `(${filtered.length} shown)` : "";
 
+      renderPagination(filtered.length);
+
       if (filtered.length === 0) {
         grid.innerHTML = "";
         empty.style.display = "block";
@@ -1955,7 +2067,12 @@
       }
       empty.style.display = "none";
 
-      grid.innerHTML = filtered.map(card => {
+      const visibleCards = pagingEnabled
+        ? filtered.slice((currentPage - 1) * CARDS_PER_PAGE, currentPage * CARDS_PER_PAGE)
+        : filtered;
+      grid.classList.toggle("no-paging", !pagingEnabled);
+
+      grid.innerHTML = visibleCards.map(card => {
         const count = deck[card.id] || 0;
         const taxTags = [
           ...(card.design || []).map(t => ({ t, cls: "" })),
@@ -2757,6 +2874,7 @@
     document.querySelectorAll("#easySearchWrap select").forEach(sel => {
       sel.addEventListener("change", () => {
         easyFilters[sel.dataset.key] = sel.value;
+        currentPage = 1;
         renderLibrary();
       });
     });
@@ -2765,6 +2883,7 @@
     document.getElementById("resetEasySearch").addEventListener("click", () => {
       Object.keys(easyFilters).forEach(key => { easyFilters[key] = ""; });
       document.querySelectorAll("#easySearchWrap select").forEach(sel => { sel.value = ""; });
+      currentPage = 1;
       renderLibrary();
     });
 
@@ -2787,11 +2906,20 @@ function openSearchHelp() {
 
     document.getElementById("searchInput").addEventListener("input", e => {
       searchQuery = e.target.value;
+      currentPage = 1;
       renderLibrary();
     });
 
     document.getElementById("sortSelect").addEventListener("change", e => {
       sortBy = e.target.value;
+      currentPage = 1;
+      renderLibrary();
+    });
+
+    document.getElementById("pagingToggle").addEventListener("click", () => {
+      pagingEnabled = !pagingEnabled;
+      currentPage = 1;
+      try { localStorage.setItem("fcgPagingEnabled", String(pagingEnabled)); } catch (_) {}
       renderLibrary();
     });
 
@@ -2801,6 +2929,7 @@ function openSearchHelp() {
       activeRarities.clear();
       searchQuery = "";
       document.getElementById("searchInput").value = "";
+      currentPage = 1;
       render();
     });
 
@@ -2917,6 +3046,14 @@ function openSearchHelp() {
     }
 
     loadCards();
+
+    // Cache card artwork locally in the browser after the first successful load.
+    // Requires HTTPS (Render/GitHub Pages) or localhost for service-worker support.
+    if ("serviceWorker" in navigator && location.protocol !== "file:") {
+      navigator.serviceWorker.register("./service-worker.js").catch(error => {
+        console.warn("Image caching service worker could not be registered:", error);
+      });
+    }
   </script>
 </body>
 </html>
