@@ -433,7 +433,30 @@
       padding: 16px;
       height: 100%;
       min-height: 0;
+      display: flex;
+      flex-direction: column;
     }
+
+    .credits {
+      margin-top: auto;
+      padding-top: 18px;
+      color: var(--text-muted);
+      font-size: 0.76rem;
+      line-height: 1.55;
+    }
+
+    .credits h3 {
+      margin: 0 0 7px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      color: var(--accent);
+      font-size: 0.82rem;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .credits p { margin: 2px 0; }
+    .credits strong { color: var(--text); font-weight: 600; }
 
     .filters h2 {
       font-size: 0.75rem;
@@ -1504,7 +1527,8 @@
     }
 
     .request-edit-btn {
-      margin-left: auto;
+      /* The Load Deck group owns the header's right-alignment spacer. */
+      margin-left: 0;
       padding: 9px 14px;
       background: #b71c1c;
       border: 1px solid #ef5350;
@@ -1749,6 +1773,14 @@
       <div class="chip-group" id="rarityFilters"></div>
 
       <button class="clear-btn" id="clearFilters">Clear all filters</button>
+
+      <section class="credits" aria-label="Project credits">
+        <h3>Credits</h3>
+        <p><strong>Sire Squawks</strong> — Maker of FCG</p>
+        <p><strong>Kiwin</strong> — Lead Developer</p>
+        <p><strong>Pancakes</strong> — Editor, Beta Tester</p>
+        <p><strong>Red</strong> — Editor, Beta Tester</p>
+      </section>
     </aside>
 
     <!-- CENTER: Card library -->
