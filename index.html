@@ -1357,6 +1357,137 @@
       color: var(--red);
     }
 
+
+    .precon-btn {
+      padding: 9px 14px;
+      background: #302044;
+      border: 1px solid #9b70c5;
+      color: #f1dcff;
+      border-radius: var(--radius);
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s, transform 0.15s, box-shadow 0.15s;
+    }
+    .precon-btn:hover {
+      background: #49305f;
+      box-shadow: 0 3px 14px rgba(155,112,197,0.3);
+      transform: translateY(-1px);
+    }
+    .precon-btn:focus-visible,
+    .precon-close-btn:focus-visible,
+    .precon-load-btn:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 3px;
+    }
+    .precon-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 2250;
+      background: rgba(0,0,0,0.86);
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .precon-overlay.open { display: flex; }
+    .precon-box {
+      width: min(540px, 100%);
+      background: #0c080f;
+      border: 1px solid #765092;
+      border-radius: 8px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.85), 0 0 24px rgba(155,112,197,0.16);
+      overflow: hidden;
+    }
+    .precon-box-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 15px 18px;
+      background: linear-gradient(90deg, #251431, #160e1c);
+      border-bottom: 1px solid #765092;
+    }
+    .precon-box-header h2 {
+      color: #d8b4ff;
+      font-size: 1rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .precon-close-btn {
+      border: 0;
+      background: transparent;
+      color: #d8c5e8;
+      font-size: 1.5rem;
+      line-height: 1;
+      cursor: pointer;
+      padding: 0 3px;
+    }
+    .precon-close-btn:hover { color: #fff; }
+    .precon-box-body { padding: 18px; }
+    .precon-box-body p {
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      margin-bottom: 14px;
+    }
+    .precon-box-body label {
+      display: block;
+      color: #ead8f5;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin: 13px 0 6px;
+    }
+    .precon-box-body select {
+      display: block;
+      width: 100%;
+      padding: 11px 12px;
+      background: #1c1018;
+      border: 1px solid #765092;
+      border-radius: 5px;
+      color: var(--text);
+      font: inherit;
+      font-size: 0.9rem;
+    }
+    .precon-preview {
+      margin-top: 12px;
+      padding: 11px 12px;
+      background: #1a1020;
+      border: 1px solid #49305f;
+      border-radius: 5px;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      min-height: 42px;
+    }
+    .precon-status {
+      display: block;
+      margin-top: 10px;
+      min-height: 18px;
+      color: #ff9999;
+      font-size: 0.8rem;
+    }
+    .precon-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 9px;
+      margin-top: 16px;
+    }
+    .precon-load-btn {
+      padding: 10px 17px;
+      background: #5b3678;
+      border: 1px solid #a77bc9;
+      border-radius: 5px;
+      color: #fff;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .precon-load-btn:hover { background: #744a96; }
+    .precon-load-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    @media (max-width: 700px) {
+      .precon-btn { margin-left: 0; }
+    }
+
     .request-edit-btn {
       margin-left: auto;
       padding: 9px 14px;
@@ -1519,11 +1650,33 @@
       <div>Cards: <strong id="totalCards">0</strong></div>
       <div>Showing: <strong id="showingCount">0</strong></div>
     </div>
+    <button type="button" class="precon-btn" id="openPreconBtn">Precons</button>
     <button type="button" class="request-edit-btn" id="openRequestBtn">Request an Edit</button>
     <div class="search-hint" id="searchHint">
       Search: plain words · <code>"exact phrase"</code> · <code>{tag}</code> (set/map/design/type/origin) · <code>[ability]</code>
     </div>
   </header>
+
+  <div class="precon-overlay" id="preconOverlay" aria-hidden="true">
+    <section class="precon-box" role="dialog" aria-modal="true" aria-labelledby="preconTitle">
+      <div class="precon-box-header">
+        <h2 id="preconTitle">Load a Preconstructed Deck</h2>
+        <button type="button" class="precon-close-btn" id="closePreconBtn" aria-label="Close">&times;</button>
+      </div>
+      <div class="precon-box-body">
+        <p>Choose one of the official or fan-made FCG preconstructed decks. Loading it replaces your current deck and changes the deck name.</p>
+        <label for="preconSelect">Choose a precon</label>
+        <select id="preconSelect">
+          <option value="">Select a deck...</option>
+        </select>
+        <div class="precon-preview" id="preconPreview">Select a precon to see its card count.</div>
+        <span class="precon-status" id="preconStatus" role="status" aria-live="polite"></span>
+        <div class="precon-footer">
+          <button type="button" class="precon-load-btn" id="loadPreconBtn" disabled>Load Deck</button>
+        </div>
+      </div>
+    </section>
+  </div>
 
   <div class="request-overlay" id="requestOverlay" aria-hidden="true">
     <section class="request-box" role="dialog" aria-modal="true" aria-labelledby="requestTitle">
@@ -1755,6 +1908,293 @@
     // ========== STATE ==========
     let deck = {}; // id -> count
     let deckOrder = []; // insertion order of unique card ids
+
+
+    // Official and fan-made premade decks. Each line is: count card name (set code).
+    const PRECON_LISTS = [
+      { name: "Spare Suits", group: "Official", list: `
+3 Backup Generator (fcg1)
+2 You're Fired! (fcg1)
+2 Company-Issued Taser (fcg1)
+1 The Box (fcg1)
+1 The Death Coin (fcg1)
+2 Adventure Endo 01 (fcg1)
+1 Mendo (fcg1)
+3 Mike...Schmidt? (fcg1)
+2 Golden Freddy (fcg1)
+1 Mangle (fcg1)
+3 Phone Guy (fcg1)
+2 Funtime Freddy (fcg1)
+2 Toy Chica (fcg1)
+3 Overclock (fcg1)
+3 Yenndo (fcg1)
+3 Endo Army (fcg1)
+3 Endo 02 (fcg1)
+3 Endo 01 (fcg1)
+` },
+      { name: "Deep Below Ground", group: "Official", list: `
+1 The Death Coin (fcg1)
+1 The Scooper (fcg1)
+1 Controlled Shock (fcg1)
+2 Michael Afton [Corpse] (fcg1)
+1 Michael Afton [SL] (fcg1)
+1 Lolbit (fcg1)
+2 Molten Freddy (fcg1)
+2 Ennard (fcg1)
+3 Hand Unit (fcg1)
+2 Elizabeth Afton (fcg1)
+3 Electrobab (fcg1)
+2 Bonnet (fcg1)
+3 BidyBab (fcg1)
+3 Ballora (fcg1)
+3 Minireena (fcg1)
+2 Circus Baby (fcg1)
+1 Music Man (fcg1)
+3 Funtime Foxy [SL] (fcg1)
+1 Funtime Chica (fcg1)
+3 Funtime Freddy (fcg1)
+` },
+      { name: "Puppet Master", group: "Official", list: `
+1 Connection Terminated. (fcg1)
+2 Give Gifts Give Life (fcg1)
+3 My Grandfather's Clock (fcg1)
+2 The Box (fcg1)
+3 Adventure Puppet (fcg1)
+1 Helpy (fcg1)
+3 Charlie (fcg1)
+3 The Puppet. (fcg1)
+2 Phantom BB (fcg1)
+1 Jeremy Fitzgerald (fcg1)
+1 Coffee (fcg1)
+1 Ballora (fcg1)
+3 Nightmarionne (fcg1)
+3 L.E.F.T.E. (fcg1)
+3 Shadow Puppet. (fcg1)
+3 Security Puppet. (fcg1)
+3 Phantom Puppet. (fcg1)
+2 The Cassette Man. (fcg1)
+` },
+      { name: "What We Found", group: "Official", list: `
+2 I always come back. (fcg1)
+1 Springlock Failure (fcg1)
+1 The Vengeful Spirit (fcg1)
+2 Adventure Springbonnie (fcg1)
+2 The Crying Child (fcg1)
+1 Nightmare (fcg1)
+1 Phantom Chica (fcg1)
+1 Phantom Freddy (fcg1)
+1 Phantom Foxy (fcg1)
+3 Phantom Springtrap (fcg1)
+2 Michael Afton [Corpse] (fcg1)
+3 Michael Afton [SL] (fcg1)
+3 William Afton (fcg1)
+3 Afton [Scraptrap] (fcg1)
+3 Dark Springtrap (fcg1)
+3 Springtrap (fcg1)
+2 Plushtrap (fcg1)
+3 Springbonnie (fcg1)
+2 Phone Dude (fcg1)
+1 Shadow Freddy (fcg1)
+` },
+      { name: "Never Ending Nightmares", group: "Official", list: `
+1 Mystery Box (fcg1)
+3 The Box (fcg1)
+2 What have you brought home? (fcg1)
+3 Adventure Nightmare (fcg1)
+3 The Crying Child (fcg1)
+3 Psychic Friend Fredbear (fcg1)
+3 The Brother [Mike] (fcg1)
+3 Plushtrap (fcg1)
+2 Nightmare Balloon Boy (fcg1)
+1 Nightmare Mangle (fcg1)
+2 Nightmare Fredbear (fcg1)
+3 Nightmare Freddy (fcg1)
+3 Nightmare Bonnie (fcg1)
+3 Nightmare Chica (fcg1)
+3 Nightmare Foxy (fcg1)
+2 Nightmare (fcg1)
+` },
+      { name: "Camera Offline", group: "Official", list: `
+2 Backup Generator (fcg1)
+1 Cameras (fcg1)
+1 The Death Coin (fcg1)
+2 Susie (fcg1)
+2 Gabriel (fcg1)
+2 Adventure Freddy (fcg1)
+2 Adventure Chica (fcg1)
+2 Mike...Schmidt? (fcg1)
+3 Phantom Chica (fcg1)
+2 Rockstar Chica (fcg1)
+3 Withered Chica (fcg1)
+3 Toy Chica (fcg1)
+3 Chica (fcg1)
+1 Rockstar Freddy (fcg1)
+3 Phantom Freddy (fcg1)
+2 Withered Freddy (fcg1)
+1 Funtime Freddy (fcg1)
+2 Freddy Fazbear (fcg1)
+3 Toy Freddy (fcg1)
+` },
+      { name: "Night of Misfits", group: "Official", list: `
+2 The Death Coin (fcg1)
+1 Old Man Consequences (fcg1)
+1 Pickles (fcg1)
+2 The Vengeful Spirit (fcg1)
+1 Night of Misfits (fcg1)
+2 XOR (fcg1)
+1 DeeDee (fcg1)
+1 The Crying Child (fcg1)
+1 Candy Cadet (fcg1)
+3 White Rabbit (fcg1)
+1 BB (fcg1)
+3 Happy Frog (fcg1)
+1 JJ (fcg1)
+2 Mr. Hippo (fcg1)
+3 Neddbear (fcg1)
+2 Nightmare (fcg1)
+3 Nightmare Balloon Boy (fcg1)
+2 Orville Elephant (fcg1)
+3 Paper Plate Pals (fcg1)
+2 Phantom BB (fcg1)
+1 Pigpatch (fcg1)
+2 Shadow Freddy (fcg1)
+` },
+      { name: "Pirate's Cove Buddies", group: "Official", list: `
+1 The Death Coin (fcg1)
+2 Fritz (fcg1)
+2 Jeremy (fcg1)
+2 Adventure Bonnie (fcg1)
+2 Adventure Foxy (fcg1)
+1 Unscrew (fcg1)
+1 Fritz Smith (fcg1)
+1 Jeremy Fitzgerald (fcg1)
+1 Music Man (fcg1)
+2 Mangle (fcg1)
+2 Nightmare Bonnie (fcg1)
+1 Funtime Foxy [87] (fcg1)
+2 Rockstar Bonnie (fcg1)
+2 Withered Bonnie (fcg1)
+3 Toy Bonnie (fcg1)
+3 Bonnie (fcg1)
+2 Nightmare Foxy (fcg1)
+1 Rockstar Foxy (fcg1)
+3 Withered Foxy (fcg1)
+3 Phantom Foxy (fcg1)
+3 Foxy (fcg1)
+` },
+      { name: "Ready for Freddy", group: "Fan-made", list: `
+2 Adventure Fredbear (fcg1)
+2 Freddy [LLC] (fcg2)
+2 Cassidy (fcg1)
+2 Party Hat A & B (fcg1)
+3 Funtime Freddy (fcg1)
+3 Gabriel (fcg1)
+3 Toy Freddy [LLC] (fcg2)
+2 Backup Generator (fcg1)
+2 Power Outage. (fcg1)
+2 Fritz Smith (fcg1)
+2 Mike...Schmidt? (fcg1)
+3 The Death Coin (fcg1)
+3 Golden Freddy (fcg1)
+3 Adventure Freddy (fcg1)
+3 Toy Freddy (fcg1)
+3 Freddy Fazbear (fcg1)
+` },
+      { name: "Drop Kick Bonnie", group: "Fan-made", list: `
+3 Waterhose (fcg1)
+3 The Death Coin (fcg1)
+3 Defy The Laws of Physics (fcg1)
+3 Fritz Smith (fcg1)
+3 Unscrew (fcg1)
+3 Jeremy (fcg1)
+3 Bonnie [LLC] (fcg2)
+3 Toy Bonnie [LLC] (fcg2)
+3 Adventure Bonnie (fcg1)
+3 Nightmare Bonnie (fcg1)
+2 Rockstar Bonnie (fcg1)
+3 Withered Bonnie (fcg1)
+2 Toy Bonnie (fcg1)
+3 Bonnie (fcg1)
+` },
+      { name: "Winner Winner, Chicken Dinner", group: "Fan-made", list: `
+3 The Death Coin (fcg1)
+3 Party Hat A & B (fcg1)
+3 Jack-O-Chica (fcg1)
+3 Mike...Schmidt? (fcg1)
+2 Jeremy Fitzgerald (fcg1)
+2 Pizza! (fcg1)
+3 Bad Pizza (fcg1)
+3 Susie (fcg1)
+3 Rockstar Chica (fcg1)
+3 Nightmare Chica (fcg1)
+3 Adventure Chica (fcg1)
+3 Withered Chica (fcg1)
+3 Funtime Chica (fcg1)
+3 Chica (fcg1)
+` },
+      { name: "Foxy's Lullaby", group: "Fan-made", list: `
+3 Mangle (fcg1)
+2 Party Hat A & B (fcg1)
+3 The Death Coin (fcg1)
+3 Nightmare Foxy (fcg1)
+3 Funtime Foxy [SL] (fcg1)
+3 Fritz Smith (fcg1)
+3 Fritz (fcg1)
+3 Foxy [LLC] (fcg2)
+3 Phantom Foxy (fcg1)
+3 Funtime Foxy [Mangle] (fcg1)
+3 Adventure Foxy (fcg1)
+3 Withered Foxy (fcg1)
+2 Foxy GO! GO! GO! (fcg1)
+3 Foxy (fcg1)
+` }
+    ];
+
+    function parsePreconList(precon) {
+      return precon.list.trim().split(/\r?\n/).map(line => {
+        const match = line.trim().match(/^(\d+)\s+(.+?)\s+\((fcg\d+)\)$/i);
+        return match ? { count: Number(match[1]), name: match[2].trim(), setCode: match[3].toUpperCase() } : null;
+      }).filter(Boolean);
+    }
+
+    const PRECON_NAME_ALIASES = {
+      "Adventure Endo 01": "Adventure Endo-01",
+      "Endo 01": "Endo-01",
+      "Endo 02": "Endo-02",
+      "Give Gifts Give Life": "Give Gift Give Life",
+      "Afton [Scraptrap]": "Afton",
+      "The Brother [Mike]": "The Brother",
+      "Old Man Consequences": "Old Man Concequences",
+      "Michael Afton [SL]": "Michael Afton",
+      "Nightmare Balloon Boy": "Nightmare BB",
+      "Funtime Foxy [SL]": "Funtime Foxy [Sister Location Variant]",
+      "Foxy GO! GO! GO!": "Foxy Go Go Go!",
+      "Freddy [LLC]": "Freddy Fazbear [LLC]",
+      "Party Hat A & B": "Party Hats A & B"
+    };
+
+    function normalizedCardName(name) {
+      return String(name || "").toLowerCase().replace(/[’‘]/g, "'").replace(/[^a-z0-9]/g, "");
+    }
+
+    function cardNameVariants(name) {
+      const value = String(name || "");
+      const variants = [value.split(/\s+"/)[0]];
+      for (const match of value.matchAll(/"([^"]+)"/g)) variants.push(match[1]);
+      return variants;
+    }
+
+    function findPreconCard(entry) {
+      const requestedNames = [entry.name, PRECON_NAME_ALIASES[entry.name]].filter(Boolean)
+        .map(normalizedCardName);
+      const matches = CARDS.filter(card => {
+        const sameName = cardNameVariants(card.name).some(name => requestedNames.includes(normalizedCardName(name)));
+        const sameSet = (card.set || []).some(setName => String(setName).toUpperCase().startsWith(entry.setCode));
+        return sameName && sameSet;
+      });
+      // Prefer the regular printing when a card also has alternate-art entries.
+      return matches.find(card => !String(card.id).toLowerCase().includes("alt-art")) || matches[0] || null;
+    }
     const DECK_MIN = 40;
     const DECK_MAX = 50;
     let activeCosts = new Set();
@@ -2954,6 +3394,7 @@ function openSearchHelp() {
     });
     document.addEventListener("keydown", e => {
       if (e.key === "Escape") {
+        closePreconChooser();
         closeDetail();
         closeSearchHelp();
         document.getElementById("statsOverlay").classList.remove("open");
@@ -3021,6 +3462,107 @@ function openSearchHelp() {
       }
     });
 
+
+
+    // ========== PRECON DECK SELECTOR ==========
+    const preconOverlay = document.getElementById("preconOverlay");
+    const preconSelect = document.getElementById("preconSelect");
+    const preconPreview = document.getElementById("preconPreview");
+    const preconStatus = document.getElementById("preconStatus");
+    const loadPreconBtn = document.getElementById("loadPreconBtn");
+
+    function populatePreconSelect() {
+      const official = PRECON_LISTS.filter(p => p.group === "Official");
+      const fanMade = PRECON_LISTS.filter(p => p.group === "Fan-made");
+      preconSelect.innerHTML = '<option value="">Select a deck...</option>' +
+        '<optgroup label="Official">' + official.map(p => `<option value="${PRECON_LISTS.indexOf(p)}">${p.name}</option>`).join("") + '</optgroup>' +
+        '<optgroup label="Unofficial · Fan-made">' + fanMade.map(p => `<option value="${PRECON_LISTS.indexOf(p)}">${p.name}</option>`).join("") + '</optgroup>';
+    }
+
+    function updatePreconPreview() {
+      const index = Number(preconSelect.value);
+      const precon = preconSelect.value === "" ? null : PRECON_LISTS[index];
+      preconStatus.textContent = "";
+      loadPreconBtn.disabled = !precon;
+      if (!precon) {
+        preconPreview.textContent = "Select a precon to see its card count.";
+        return;
+      }
+      const entries = parsePreconList(precon);
+      const total = entries.reduce((sum, entry) => sum + entry.count, 0);
+      const missing = entries.filter(entry => !findPreconCard(entry));
+      const available = entries.length - missing.length;
+      const availableTotal = entries.filter(entry => findPreconCard(entry)).reduce((sum, entry) => sum + entry.count, 0);
+      preconPreview.textContent = `${precon.group} · ${available}/${entries.length} card names found · ${availableTotal}/${total} cards will load`;
+      if (missing.length) {
+        preconStatus.textContent = `Not in cards.json (will be skipped): ${missing.map(entry => entry.name).join(", ")}`;
+      }
+    }
+
+    function openPreconChooser() {
+      populatePreconSelect();
+      preconSelect.value = "";
+      updatePreconPreview();
+      preconOverlay.classList.add("open");
+      preconOverlay.setAttribute("aria-hidden", "false");
+    }
+
+    function closePreconChooser() {
+      preconOverlay.classList.remove("open");
+      preconOverlay.setAttribute("aria-hidden", "true");
+    }
+
+    function loadSelectedPrecon() {
+      if (preconSelect.value === "") return;
+      const precon = PRECON_LISTS[Number(preconSelect.value)];
+      if (!precon) return;
+
+      const entries = parsePreconList(precon);
+      const resolved = [];
+      const missing = [];
+      for (const entry of entries) {
+        const card = findPreconCard(entry);
+        if (!card) missing.push(`${entry.name} (${entry.setCode})`);
+        else resolved.push({ id: card.id, count: entry.count });
+      }
+
+      if (!resolved.length) {
+        preconStatus.textContent = "None of this deck's cards could be found in cards.json. No changes were made.";
+        return;
+      }
+
+      const hasCards = Object.values(deck).some(count => count > 0);
+      const currentTotal = Object.values(deck).reduce((sum, count) => sum + count, 0);
+      const warnings = [];
+      if (hasCards) {
+        warnings.push(`Your current deck contains ${currentTotal} card${currentTotal === 1 ? "" : "s"}. All of them will be cleared.`);
+      }
+      if (missing.length) {
+        warnings.push(`These cards are not in cards.json and will be skipped: ${missing.join(", ")}.`);
+      }
+      if (warnings.length) {
+        const warning = `${warnings.join("\n\n")}\n\nYour deck name will change to "${precon.name}" and the available cards will replace your current deck.\n\nContinue?`;
+        if (!confirm(warning)) return;
+      }
+
+      deck = {};
+      deckOrder = [];
+      resolved.forEach(({ id, count }) => {
+        deck[id] = count;
+        deckOrder.push(id);
+      });
+      document.getElementById("deckNameInput").value = precon.name;
+      render();
+      closePreconChooser();
+    }
+
+    document.getElementById("openPreconBtn").addEventListener("click", openPreconChooser);
+    document.getElementById("closePreconBtn").addEventListener("click", closePreconChooser);
+    preconSelect.addEventListener("change", updatePreconPreview);
+    loadPreconBtn.addEventListener("click", loadSelectedPrecon);
+    preconOverlay.addEventListener("click", event => {
+      if (event.target === preconOverlay) closePreconChooser();
+    });
 
     // ========== INIT ==========
     async function loadCards() {
