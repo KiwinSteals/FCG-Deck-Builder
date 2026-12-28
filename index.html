@@ -381,12 +381,21 @@
       font-variant-numeric: tabular-nums;
     }
 
+    .header-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 12px;
+      margin-left: auto;
+    }
     .header-stats {
       display: flex;
       gap: 14px;
       font-size: 0.85rem;
       color: var(--text-muted);
       white-space: nowrap;
+      justify-content: flex-end;
+      text-align: right;
     }
 
     .header-stats strong { color: var(--accent); }
@@ -1427,6 +1436,11 @@
     }
     .precon-close-btn:hover { color: #fff; }
     .precon-box-body { padding: 18px; }
+    .load-deck-tabs { display: flex; gap: 8px; margin: 0 0 14px; border-bottom: 1px solid #49305f; }
+    .load-deck-tab { padding: 8px 13px; border: 1px solid #49305f; border-bottom: 0; border-radius: 5px 5px 0 0; background: #17101d; color: var(--text-muted); font-weight: 700; cursor: pointer; }
+    .load-deck-tab.active { background: #302044; color: #f1dcff; border-color: #9b70c5; }
+    .precon-box-body input, .precon-box-body textarea { display: block; width: 100%; padding: 11px 12px; background: #1c1018; border: 1px solid #765092; border-radius: 5px; color: var(--text); font: inherit; font-size: 0.9rem; resize: vertical; }
+    .precon-box-body input:focus, .precon-box-body textarea:focus { outline: 2px solid rgba(155,112,197,0.25); border-color: #b78bd8; }
     .precon-box-body p {
       color: var(--text-muted);
       font-size: 0.86rem;
@@ -1485,6 +1499,7 @@
     .precon-load-btn:hover { background: #744a96; }
     .precon-load-btn:disabled { opacity: 0.5; cursor: not-allowed; }
     @media (max-width: 700px) {
+      .header-actions { margin-left: 0; width: 100%; justify-content: flex-end; }
       .precon-btn { margin-left: 0; }
     }
 
@@ -1646,11 +1661,13 @@
       <select id="easyOrigin" data-key="origin"><option value="">Origin</option></select>
       <button type="button" class="clear-btn" id="resetEasySearch" title="Reset all Easy Search dropdowns">Reset</button>
     </div>
-    <div class="header-stats">
-      <div>Cards: <strong id="totalCards">0</strong></div>
-      <div>Showing: <strong id="showingCount">0</strong></div>
+    <div class="header-actions">
+      <div class="header-stats">
+        <div>Cards: <strong id="totalCards">0</strong></div>
+        <div>Showing: <strong id="showingCount">0</strong></div>
+      </div>
+      <button type="button" class="precon-btn" id="openPreconBtn">Load Deck</button>
     </div>
-    <button type="button" class="precon-btn" id="openPreconBtn">Precons</button>
     <button type="button" class="request-edit-btn" id="openRequestBtn">Request an Edit</button>
     <div class="search-hint" id="searchHint">
       Search: plain words · <code>"exact phrase"</code> · <code>{tag}</code> (set/map/design/type/origin) · <code>[ability]</code>
@@ -1660,19 +1677,38 @@
   <div class="precon-overlay" id="preconOverlay" aria-hidden="true">
     <section class="precon-box" role="dialog" aria-modal="true" aria-labelledby="preconTitle">
       <div class="precon-box-header">
-        <h2 id="preconTitle">Load a Preconstructed Deck</h2>
+        <h2 id="preconTitle">Load a Deck</h2>
         <button type="button" class="precon-close-btn" id="closePreconBtn" aria-label="Close">&times;</button>
       </div>
       <div class="precon-box-body">
-        <p>Choose one of the official or fan-made FCG preconstructed decks. Loading it replaces your current deck and changes the deck name.</p>
-        <label for="preconSelect">Choose a precon</label>
-        <select id="preconSelect">
-          <option value="">Select a deck...</option>
-        </select>
-        <div class="precon-preview" id="preconPreview">Select a precon to see its card count.</div>
-        <span class="precon-status" id="preconStatus" role="status" aria-live="polite"></span>
-        <div class="precon-footer">
-          <button type="button" class="precon-load-btn" id="loadPreconBtn" disabled>Load Deck</button>
+        <p>Choose a premade deck or paste a decklist in Untap text format. Loading a deck replaces your current cards and changes the deck name.</p>
+        <div class="load-deck-tabs" role="tablist" aria-label="Deck source">
+          <button type="button" class="load-deck-tab active" id="preconTabBtn" role="tab" aria-selected="true">Precons</button>
+          <button type="button" class="load-deck-tab" id="pasteTabBtn" role="tab" aria-selected="false">Paste Deck</button>
+        </div>
+        <div id="preconPanel">
+          <label for="preconSelect">Choose a precon</label>
+          <select id="preconSelect">
+            <option value="">Select a deck...</option>
+          </select>
+          <div class="precon-preview" id="preconPreview">Select a precon to see its card count.</div>
+          <span class="precon-status" id="preconStatus" role="status" aria-live="polite"></span>
+          <div class="precon-footer">
+            <button type="button" class="precon-load-btn" id="loadPreconBtn" disabled>Load Deck</button>
+          </div>
+        </div>
+        <div id="pastePanel" hidden>
+          <label for="importDeckName">Deck name</label>
+          <input id="importDeckName" type="text" maxlength="64" placeholder="Name from decklist or enter one" />
+          <label for="importDeckText">Paste Untap decklist</label>
+          <textarea id="importDeckText" rows="10" placeholder="// My Deck
+3x Card Name (FCG1)
+2x Another Card (FCG2)"></textarea>
+          <div class="precon-preview" id="importDeckPreview">Paste a decklist to preview the cards that can be matched.</div>
+          <span class="precon-status" id="importDeckStatus" role="status" aria-live="polite"></span>
+          <div class="precon-footer">
+            <button type="button" class="precon-load-btn" id="loadPastedDeckBtn" disabled>Load Deck</button>
+          </div>
         </div>
       </div>
     </section>
@@ -2101,7 +2137,7 @@
 3 Freddy Fazbear (fcg1)
 ` },
       { name: "Drop Kick Bonnie", group: "Fan-made", list: `
-3 Waterhose (fcg1)
+3 Disappointment Chips (fcg2)
 3 The Death Coin (fcg1)
 3 Defy The Laws of Physics (fcg1)
 3 Fritz Smith (fcg1)
@@ -2142,7 +2178,7 @@
 3 Fritz (fcg1)
 3 Foxy [LLC] (fcg2)
 3 Phantom Foxy (fcg1)
-3 Funtime Foxy [Mangle] (fcg1)
+3 Funtime Foxy [87] (fcg1)
 3 Adventure Foxy (fcg1)
 3 Withered Foxy (fcg1)
 2 Foxy GO! GO! GO! (fcg1)
@@ -2155,6 +2191,34 @@
         const match = line.trim().match(/^(\d+)\s+(.+?)\s+\((fcg\d+)\)$/i);
         return match ? { count: Number(match[1]), name: match[2].trim(), setCode: match[3].toUpperCase() } : null;
       }).filter(Boolean);
+    }
+
+    function parseUntapDecklist(text) {
+      const entries = [];
+      let detectedName = "";
+      const invalidLines = [];
+      String(text || "").split(/\r?\n/).forEach((rawLine, index) => {
+        const line = rawLine.trim();
+        if (!line) return;
+        if (/^\/\//.test(line)) {
+          if (!detectedName) detectedName = line.replace(/^\/\/\s*/, "").trim();
+          return;
+        }
+        const match = line.match(/^(\d+)\s*x?\s+(.+?)(?:\s+\((fcg\d+)\))?\s*$/i);
+        if (!match) { invalidLines.push(index + 1); return; }
+        const count = Number(match[1]);
+        const name = match[2].trim();
+        if (!Number.isInteger(count) || count < 1 || !name) { invalidLines.push(index + 1); return; }
+        entries.push({ count, name, setCode: match[3] ? match[3].toUpperCase() : "" });
+      });
+      return { entries, detectedName, invalidLines };
+    }
+
+    function findImportedCard(entry) {
+      if (entry.setCode) return findPreconCard(entry);
+      const wanted = [entry.name, PRECON_NAME_ALIASES[entry.name]].filter(Boolean).map(normalizedCardName);
+      const matches = CARDS.filter(card => cardNameVariants(card.name).some(name => wanted.includes(normalizedCardName(name))));
+      return matches.find(card => !String(card.id).toLowerCase().includes("alt-art")) || matches[0] || null;
     }
 
     const PRECON_NAME_ALIASES = {
@@ -3470,6 +3534,63 @@ function openSearchHelp() {
     const preconPreview = document.getElementById("preconPreview");
     const preconStatus = document.getElementById("preconStatus");
     const loadPreconBtn = document.getElementById("loadPreconBtn");
+    const preconPanel = document.getElementById("preconPanel");
+    const pastePanel = document.getElementById("pastePanel");
+    const importDeckName = document.getElementById("importDeckName");
+    const importDeckText = document.getElementById("importDeckText");
+    const importDeckPreview = document.getElementById("importDeckPreview");
+    const importDeckStatus = document.getElementById("importDeckStatus");
+    const loadPastedDeckBtn = document.getElementById("loadPastedDeckBtn");
+
+    function setLoadDeckTab(tab) {
+      const isPaste = tab === "paste";
+      preconPanel.hidden = isPaste;
+      pastePanel.hidden = !isPaste;
+      document.getElementById("preconTabBtn").classList.toggle("active", !isPaste);
+      document.getElementById("pasteTabBtn").classList.toggle("active", isPaste);
+      document.getElementById("preconTabBtn").setAttribute("aria-selected", String(!isPaste));
+      document.getElementById("pasteTabBtn").setAttribute("aria-selected", String(isPaste));
+    }
+
+    function previewPastedDeck() {
+      const parsed = parseUntapDecklist(importDeckText.value);
+      const resolved = parsed.entries.filter(entry => findImportedCard(entry));
+      const missing = parsed.entries.filter(entry => !findImportedCard(entry));
+      const total = parsed.entries.reduce((sum, entry) => sum + entry.count, 0);
+      const loadable = resolved.reduce((sum, entry) => sum + entry.count, 0);
+      importDeckPreview.textContent = `${resolved.length}/${parsed.entries.length} card names found · ${loadable}/${total} cards will load`;
+      const notes = [];
+      if (missing.length) notes.push(`Not found: ${missing.map(entry => entry.name + (entry.setCode ? ` (${entry.setCode})` : "")).join(", ")}`);
+      if (parsed.invalidLines.length) notes.push(`Could not read line${parsed.invalidLines.length === 1 ? "" : "s"}: ${parsed.invalidLines.join(", ")}`);
+      importDeckStatus.textContent = notes.join(" · ");
+      if (!importDeckName.dataset.userEdited && parsed.detectedName) importDeckName.value = parsed.detectedName.slice(0, 64);
+      loadPastedDeckBtn.disabled = !resolved.length;
+    }
+
+    function loadPastedDeck() {
+      const parsed = parseUntapDecklist(importDeckText.value);
+      if (!parsed.entries.length) { importDeckStatus.textContent = "No valid card entries found. Use lines such as 3x Card Name (FCG1)."; return; }
+      const resolved = [];
+      const missing = [];
+      parsed.entries.forEach(entry => {
+        const card = findImportedCard(entry);
+        if (card) resolved.push({ id: card.id, count: entry.count });
+        else missing.push(`${entry.name}${entry.setCode ? ` (${entry.setCode})` : ""}`);
+      });
+      if (!resolved.length) { importDeckStatus.textContent = "None of the pasted cards could be found in cards.json. No changes were made."; return; }
+      const name = (importDeckName.value.trim() || parsed.detectedName || "Imported Deck").slice(0, 64);
+      const currentTotal = Object.values(deck).reduce((sum, count) => sum + count, 0);
+      const warnings = [];
+      if (currentTotal) warnings.push(`Your current deck contains ${currentTotal} card${currentTotal === 1 ? "" : "s"}. All of them will be cleared.`);
+      if (missing.length) warnings.push(`These cards are not in cards.json and will be skipped: ${missing.join(", ")}.`);
+      if (parsed.invalidLines.length) warnings.push(`These lines could not be read and will be ignored: ${parsed.invalidLines.join(", ")}.`);
+      if (warnings.length && !confirm(`${warnings.join("\n\n")}\n\nYour deck name will change to "${name}" and the matched cards will replace your current deck.\n\nContinue?`)) return;
+      deck = {}; deckOrder = [];
+      resolved.forEach(({ id, count }) => { deck[id] = (deck[id] || 0) + count; if (!deckOrder.includes(id)) deckOrder.push(id); });
+      document.getElementById("deckNameInput").value = name;
+      render();
+      closePreconChooser();
+    }
 
     function populatePreconSelect() {
       const official = PRECON_LISTS.filter(p => p.group === "Official");
@@ -3500,6 +3621,11 @@ function openSearchHelp() {
     }
 
     function openPreconChooser() {
+      setLoadDeckTab("precon");
+      importDeckName.value = "";
+      delete importDeckName.dataset.userEdited;
+      importDeckText.value = "";
+      previewPastedDeck();
       populatePreconSelect();
       preconSelect.value = "";
       updatePreconPreview();
@@ -3557,6 +3683,11 @@ function openSearchHelp() {
     }
 
     document.getElementById("openPreconBtn").addEventListener("click", openPreconChooser);
+    document.getElementById("preconTabBtn").addEventListener("click", () => setLoadDeckTab("precon"));
+    document.getElementById("pasteTabBtn").addEventListener("click", () => setLoadDeckTab("paste"));
+    importDeckText.addEventListener("input", previewPastedDeck);
+    importDeckName.addEventListener("input", () => { importDeckName.dataset.userEdited = "true"; });
+    loadPastedDeckBtn.addEventListener("click", loadPastedDeck);
     document.getElementById("closePreconBtn").addEventListener("click", closePreconChooser);
     preconSelect.addEventListener("change", updatePreconPreview);
     loadPreconBtn.addEventListener("click", loadSelectedPrecon);
