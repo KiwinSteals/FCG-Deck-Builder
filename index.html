@@ -1663,31 +1663,23 @@
     }
 
     /* First-time guided tour */
-    .tour-backdrop {
+    /* Transparent hole + outer box-shadow = dim everything except the target (no shading the tip). */
+    .tour-spotlight {
       position: fixed;
-      inset: 0;
       z-index: 4100;
-      background: rgba(0,0,0,.62);
       pointer-events: none;
+      border-radius: 8px;
+      box-sizing: border-box;
+      border: 3px solid #f2b84b;
+      box-shadow:
+        0 0 0 4px rgba(242,184,75,.35),
+        0 0 28px rgba(242,184,75,.55),
+        0 0 0 9999px rgba(0,0,0,.66);
       opacity: 0;
-      transition: opacity 0.2s ease;
+      transition: opacity 0.15s ease, top 0.18s ease, left 0.18s ease, width 0.18s ease, height 0.18s ease;
     }
-    .tour-backdrop.visible {
+    .tour-spotlight.visible {
       opacity: 1;
-    }
-    .tour-highlight {
-      position: relative !important;
-      z-index: 4101 !important;
-      outline: 3px solid #f2b84b !important;
-      outline-offset: 4px !important;
-      box-shadow: 0 0 0 4px rgba(242,184,75,.35), 0 0 28px rgba(242,184,75,.55) !important;
-      border-radius: 6px;
-      transition: outline-color 0.15s ease, box-shadow 0.15s ease;
-    }
-    /* Keep red "Request an Edit" button readable under the gold highlight */
-    .tour-highlight.request-edit-btn {
-      outline-color: #ffcc66 !important;
-      box-shadow: 0 0 0 4px rgba(255,204,102,.4), 0 0 28px rgba(255,180,80,.5) !important;
     }
     .tour-panel {
       position: fixed;
@@ -3475,9 +3467,9 @@
 
 
     // ========== FIRST-TIME USER TOUR ==========
-    // Step 2 highlights the whole search bar (input + help button) so the ? isn't floating alone.
-    // Steps that open/close the precon modal use prepare; backdrop is separate so highlight
-    // swaps don't flash a full-screen red/gold overlay.
+    // Spotlight is a fixed transparent "hole" with a huge outer box-shadow so the target
+    // stays fully visible (not shaded). The hole moves between steps instead of being
+    // torn down, which avoids the Next-button flash. Tour panel docks next to the target.
     const TOUR_STEPS = [
       { selector: "#searchInput", title: "Search the card collection", text: "Type words to search card names and rules text. You can combine plain words, quoted exact phrases, {tags}, and [abilities] in one search." },
       { selector: "#advancedSearchWrap", title: "Search help", text: "Hover or click the search icon on the left of the bar for examples of every search syntax, plus tips for interacting with cards." },
@@ -3495,23 +3487,37 @@
     let tourTarget = null;
     let tourPositionRaf = 0;
 
-    function ensureTourBackdrop() {
-      let el = document.getElementById("tourBackdrop");
+    function ensureTourSpotlight() {
+      let el = document.getElementById("tourSpotlight");
       if (!el) {
         el = document.createElement("div");
-        el.id = "tourBackdrop";
-        el.className = "tour-backdrop";
+        el.id = "tourSpotlight";
+        el.className = "tour-spotlight";
         el.setAttribute("aria-hidden", "true");
         document.body.appendChild(el);
       }
       return el;
     }
 
-    function clearTourHighlight() {
-      if (tourTarget) {
-        tourTarget.classList.remove("tour-highlight");
-        tourTarget = null;
+    function placeSpotlight(target) {
+      const el = ensureTourSpotlight();
+      if (!target) {
+        el.classList.remove("visible");
+        return;
       }
+      const pad = 6;
+      const rect = target.getBoundingClientRect();
+      el.style.left = Math.max(0, rect.left - pad) + "px";
+      el.style.top = Math.max(0, rect.top - pad) + "px";
+      el.style.width = (rect.width + pad * 2) + "px";
+      el.style.height = (rect.height + pad * 2) + "px";
+      el.classList.add("visible");
+    }
+
+    function clearTourHighlight() {
+      tourTarget = null;
+      const el = document.getElementById("tourSpotlight");
+      if (el) el.classList.remove("visible");
     }
 
     function positionTourPanel(target) {
@@ -3524,6 +3530,7 @@
       const vh = window.innerHeight;
       const panelW = Math.min(390, vw - 32);
       panel.style.width = panelW + "px";
+      // Force layout so offsetHeight is current after text updates
       panel.style.left = "0px";
       panel.style.top = "0px";
       const panelH = panel.offsetHeight || 200;
@@ -3568,19 +3575,22 @@
       panel.style.bottom = "auto";
     }
 
-    function scheduleTourPosition(target) {
+    function scheduleTourLayout(target) {
       if (tourPositionRaf) cancelAnimationFrame(tourPositionRaf);
       tourPositionRaf = requestAnimationFrame(() => {
         tourPositionRaf = 0;
+        placeSpotlight(target);
         positionTourPanel(target);
-        requestAnimationFrame(() => positionTourPanel(target));
+        // Second pass after modal open / easy-mode layout settles
+        requestAnimationFrame(() => {
+          placeSpotlight(target);
+          positionTourPanel(target);
+        });
       });
     }
 
     function finishTour(completed) {
       clearTourHighlight();
-      const backdrop = document.getElementById("tourBackdrop");
-      if (backdrop) backdrop.classList.remove("visible");
       document.getElementById("tourPanel").hidden = true;
       tourActive = false;
       closePreconChooser();
@@ -3593,7 +3603,6 @@
       tourIndex = Math.max(0, Math.min(index, TOUR_STEPS.length - 1));
       const step = TOUR_STEPS[tourIndex];
       const panel = document.getElementById("tourPanel");
-      const backdrop = ensureTourBackdrop();
 
       document.getElementById("tourTitle").textContent = step.title;
       document.getElementById("tourDescription").textContent = step.text;
@@ -3601,15 +3610,13 @@
       document.getElementById("tourBackBtn").disabled = tourIndex === 0;
       document.getElementById("tourNextBtn").textContent = tourIndex === TOUR_STEPS.length - 1 ? "Finish" : "Next";
       panel.hidden = false;
-      backdrop.classList.add("visible");
 
       if (step.prepare) step.prepare();
 
-      clearTourHighlight();
       const target = document.querySelector(step.selector);
+      tourTarget = target || null;
+
       if (target) {
-        tourTarget = target;
-        target.classList.add("tour-highlight");
         const rect = target.getBoundingClientRect();
         const fullyVisible = rect.top >= 8 && rect.bottom <= window.innerHeight - 8;
         if (!fullyVisible) {
@@ -3617,11 +3624,12 @@
         }
       }
 
-      scheduleTourPosition(target);
+      scheduleTourLayout(target);
     }
 
     function startTour() {
       tourActive = true;
+      ensureTourSpotlight();
       showTourStep(0);
     }
 
@@ -3635,8 +3643,11 @@
     document.getElementById("tourSkipBtn").addEventListener("click", () => finishTour(true));
 
     window.addEventListener("resize", () => {
-      if (tourActive && tourTarget) scheduleTourPosition(tourTarget);
+      if (tourActive) scheduleTourLayout(tourTarget);
     });
+    window.addEventListener("scroll", () => {
+      if (tourActive) scheduleTourLayout(tourTarget);
+    }, true);
 
 
     // ========== EVENT LISTENERS ==========
