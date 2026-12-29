@@ -1663,19 +1663,35 @@
     }
 
     /* First-time guided tour */
+    .tour-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 4100;
+      background: rgba(0,0,0,.62);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+    .tour-backdrop.visible {
+      opacity: 1;
+    }
     .tour-highlight {
       position: relative !important;
       z-index: 4101 !important;
       outline: 3px solid #f2b84b !important;
-      outline-offset: 5px !important;
-      box-shadow: 0 0 0 9999px rgba(0,0,0,.66), 0 0 24px rgba(242,184,75,.8) !important;
-      border-radius: 5px;
+      outline-offset: 4px !important;
+      box-shadow: 0 0 0 4px rgba(242,184,75,.35), 0 0 28px rgba(242,184,75,.55) !important;
+      border-radius: 6px;
+      transition: outline-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    /* Keep red "Request an Edit" button readable under the gold highlight */
+    .tour-highlight.request-edit-btn {
+      outline-color: #ffcc66 !important;
+      box-shadow: 0 0 0 4px rgba(255,204,102,.4), 0 0 28px rgba(255,180,80,.5) !important;
     }
     .tour-panel {
       position: fixed;
       z-index: 4200;
-      right: 24px;
-      bottom: 24px;
       width: min(390px, calc(100vw - 32px));
       background: #160e12;
       color: var(--text);
@@ -1683,6 +1699,9 @@
       border-radius: 9px;
       box-shadow: 0 16px 48px rgba(0,0,0,.75);
       padding: 18px;
+      transition: left 0.22s ease, top 0.22s ease, opacity 0.18s ease;
+      max-height: min(70vh, 420px);
+      overflow-y: auto;
     }
     .tour-panel[hidden] { display: none; }
     .tour-kicker { color: #e8b65c; font-size: .72rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
@@ -1693,7 +1712,9 @@
     .tour-actions button.primary { background:#a56b24; border-color:#d7a34d; color:#fff; }
     .tour-actions button:disabled { opacity:.35; cursor:not-allowed; }
     .tour-progress { color:#bba9af; font-size:.78rem; }
-    @media (max-width: 600px) { .tour-panel { right: 12px; bottom: 12px; } }
+    @media (max-width: 600px) {
+      .tour-panel { width: calc(100vw - 24px); }
+    }
 
   </style>
 </head>
@@ -3454,28 +3475,112 @@
 
 
     // ========== FIRST-TIME USER TOUR ==========
+    // Step 2 highlights the whole search bar (input + help button) so the ? isn't floating alone.
+    // Steps that open/close the precon modal use prepare; backdrop is separate so highlight
+    // swaps don't flash a full-screen red/gold overlay.
     const TOUR_STEPS = [
       { selector: "#searchInput", title: "Search the card collection", text: "Type words to search card names and rules text. You can combine plain words, quoted exact phrases, {tags}, and [abilities] in one search." },
-      { selector: "#searchHelpBtn", title: "Search help", text: "Click the ? button for examples of every search syntax, plus tips for interacting with cards." },
-      { selector: "#easySearchBtn", title: "Easy Search", text: "Switch between the text search and visual filters. Easy Search gives you dropdowns instead of needing to remember search tags.", prepare: () => closePreconChooser() },
+      { selector: "#advancedSearchWrap", title: "Search help", text: "Hover or click the search icon on the left of the bar for examples of every search syntax, plus tips for interacting with cards." },
+      { selector: "#easySearchBtn", title: "Easy Search", text: "Switch between the text search and visual filters. Easy Search gives you dropdowns instead of needing to remember search tags.", prepare: () => { closePreconChooser(); setEasyMode(false); } },
       { selector: "#easySearchWrap", title: "Filter with dropdowns", text: "Choose Set, Rarity, Cost, JP, Map, Design, Type, and Origin. You can combine dropdown filters; use Reset to clear these dropdowns.", prepare: () => { closePreconChooser(); setEasyMode(true); } },
-      { selector: "#openPreconBtn", title: "Load Deck", text: "This opens the deck loader. You can choose one of the premade decks or paste a decklist in Untap text format." , prepare: () => closePreconChooser() },
+      { selector: "#openPreconBtn", title: "Load Deck", text: "This opens the deck loader. You can choose one of the premade decks or paste a decklist in Untap text format.", prepare: () => { closePreconChooser(); setEasyMode(false); } },
       { selector: "#preconSelect", title: "Precons", text: "Choose a premade deck to preview its card count, then click Load Deck. The Paste Deck tab lets you import an Untap-format decklist instead.", prepare: () => openPreconChooser() },
       { selector: "#openRequestBtn", title: "Request an Edit", text: "Use this button to report missing cards, incorrect information, bugs, or suggest improvements to the website.", prepare: () => closePreconChooser() },
-      { selector: "#deckNameInput", title: "Name your deck", text: "Edit this field to give your current deck a name. The name is used when exporting your deck." },
+      { selector: "#deckNameInput", title: "Name your deck", text: "Edit this field to give your current deck a name. The name is used when exporting your deck.", prepare: () => closePreconChooser() },
       { selector: "#deckList", title: "Your deck list", text: "Cards you add appear here. Left-click a card in the collection to add it (up to 3 copies). Use the controls on each deck entry to manage your cards." },
       { selector: ".deck-footer-row", title: "Your four deck tools", text: "Stats shows a deck composition report. TTS exports a Tabletop Simulator deck file. Untap exports an Untap text decklist. Clear removes every card from the current deck after confirmation." }
     ];
     let tourIndex = 0;
     let tourActive = false;
     let tourTarget = null;
+    let tourPositionRaf = 0;
+
+    function ensureTourBackdrop() {
+      let el = document.getElementById("tourBackdrop");
+      if (!el) {
+        el = document.createElement("div");
+        el.id = "tourBackdrop";
+        el.className = "tour-backdrop";
+        el.setAttribute("aria-hidden", "true");
+        document.body.appendChild(el);
+      }
+      return el;
+    }
 
     function clearTourHighlight() {
-      if (tourTarget) tourTarget.classList.remove("tour-highlight");
-      tourTarget = null;
+      if (tourTarget) {
+        tourTarget.classList.remove("tour-highlight");
+        tourTarget = null;
+      }
     }
+
+    function positionTourPanel(target) {
+      const panel = document.getElementById("tourPanel");
+      if (!panel || panel.hidden) return;
+
+      const margin = 14;
+      const gap = 12;
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const panelW = Math.min(390, vw - 32);
+      panel.style.width = panelW + "px";
+      panel.style.left = "0px";
+      panel.style.top = "0px";
+      const panelH = panel.offsetHeight || 200;
+
+      let left;
+      let top;
+
+      if (!target) {
+        left = Math.max(margin, (vw - panelW) / 2);
+        top = Math.max(margin, vh - panelH - margin);
+      } else {
+        const rect = target.getBoundingClientRect();
+        const spaceBelow = vh - rect.bottom - margin;
+        const spaceAbove = rect.top - margin;
+        const spaceRight = vw - rect.right - margin;
+        const spaceLeft = rect.left - margin;
+
+        if (spaceBelow >= panelH + gap || spaceBelow >= spaceAbove) {
+          top = rect.bottom + gap;
+          left = Math.min(Math.max(margin, rect.left), vw - panelW - margin);
+        } else if (spaceAbove >= panelH + gap) {
+          top = rect.top - panelH - gap;
+          left = Math.min(Math.max(margin, rect.left), vw - panelW - margin);
+        } else if (spaceRight >= panelW + gap) {
+          left = rect.right + gap;
+          top = Math.min(Math.max(margin, rect.top), vh - panelH - margin);
+        } else if (spaceLeft >= panelW + gap) {
+          left = rect.left - panelW - gap;
+          top = Math.min(Math.max(margin, rect.top), vh - panelH - margin);
+        } else {
+          top = Math.max(margin, vh - panelH - margin);
+          left = Math.min(Math.max(margin, rect.left), vw - panelW - margin);
+        }
+
+        left = Math.min(Math.max(margin, left), vw - panelW - margin);
+        top = Math.min(Math.max(margin, top), vh - panelH - margin);
+      }
+
+      panel.style.left = left + "px";
+      panel.style.top = top + "px";
+      panel.style.right = "auto";
+      panel.style.bottom = "auto";
+    }
+
+    function scheduleTourPosition(target) {
+      if (tourPositionRaf) cancelAnimationFrame(tourPositionRaf);
+      tourPositionRaf = requestAnimationFrame(() => {
+        tourPositionRaf = 0;
+        positionTourPanel(target);
+        requestAnimationFrame(() => positionTourPanel(target));
+      });
+    }
+
     function finishTour(completed) {
       clearTourHighlight();
+      const backdrop = document.getElementById("tourBackdrop");
+      if (backdrop) backdrop.classList.remove("visible");
       document.getElementById("tourPanel").hidden = true;
       tourActive = false;
       closePreconChooser();
@@ -3483,28 +3588,43 @@
         try { localStorage.setItem("fcgFirstTimeTourComplete", "true"); } catch (_) {}
       }
     }
+
     function showTourStep(index) {
-      clearTourHighlight();
       tourIndex = Math.max(0, Math.min(index, TOUR_STEPS.length - 1));
       const step = TOUR_STEPS[tourIndex];
-      if (step.prepare) step.prepare();
-      const target = document.querySelector(step.selector);
-      if (target) {
-        tourTarget = target;
-        target.classList.add("tour-highlight");
-        target.scrollIntoView({ behavior: "smooth", block: "center", inline: "nearest" });
-      }
+      const panel = document.getElementById("tourPanel");
+      const backdrop = ensureTourBackdrop();
+
       document.getElementById("tourTitle").textContent = step.title;
       document.getElementById("tourDescription").textContent = step.text;
       document.getElementById("tourProgress").textContent = `${tourIndex + 1} of ${TOUR_STEPS.length}`;
       document.getElementById("tourBackBtn").disabled = tourIndex === 0;
       document.getElementById("tourNextBtn").textContent = tourIndex === TOUR_STEPS.length - 1 ? "Finish" : "Next";
-      document.getElementById("tourPanel").hidden = false;
+      panel.hidden = false;
+      backdrop.classList.add("visible");
+
+      if (step.prepare) step.prepare();
+
+      clearTourHighlight();
+      const target = document.querySelector(step.selector);
+      if (target) {
+        tourTarget = target;
+        target.classList.add("tour-highlight");
+        const rect = target.getBoundingClientRect();
+        const fullyVisible = rect.top >= 8 && rect.bottom <= window.innerHeight - 8;
+        if (!fullyVisible) {
+          target.scrollIntoView({ behavior: "auto", block: "nearest", inline: "nearest" });
+        }
+      }
+
+      scheduleTourPosition(target);
     }
+
     function startTour() {
       tourActive = true;
       showTourStep(0);
     }
+
     document.getElementById("tourNextBtn").addEventListener("click", () => {
       if (tourIndex >= TOUR_STEPS.length - 1) finishTour(true);
       else showTourStep(tourIndex + 1);
@@ -3513,6 +3633,10 @@
       if (tourIndex > 0) showTourStep(tourIndex - 1);
     });
     document.getElementById("tourSkipBtn").addEventListener("click", () => finishTour(true));
+
+    window.addEventListener("resize", () => {
+      if (tourActive && tourTarget) scheduleTourPosition(tourTarget);
+    });
 
 
     // ========== EVENT LISTENERS ==========
