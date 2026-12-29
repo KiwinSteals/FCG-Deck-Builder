@@ -270,7 +270,7 @@
   },
   {
     "id": "fcg1-cawthon-chaos-007",
-    "name": "Endo token",
+    "name": "Endo",
     "cost": "NULL",
     "jp": 0,
     "text": "",
@@ -363,7 +363,7 @@
   },
   {
     "id": "fcg1-cawthon-chaos-010",
-    "name": "Door token",
+    "name": "Door",
     "cost": "NULL",
     "jp": 0,
     "text": "This card can't attack- even with effects. It's a door after all. Doors can't attack. It also can't Kill anything- it's just a Door.",
@@ -392,7 +392,7 @@
   },
   {
     "id": "fcg1-cawthon-chaos-d00r",
-    "name": "Dooroboromon {token}",
+    "name": "Dooroboromon",
     "cost": "NULL",
     "jp": 0,
     "text": "This card cannot attack.",
@@ -857,7 +857,7 @@
   },
   {
     "id": "fcg1-cawthon-chaos-059",
-    "name": "Mr. Cupcake {token}",
+    "name": "Mr. Cupcake",
     "cost": "NULL",
     "jp": 0,
     "text": "You may send this card to the salvage this card to Heal 1.",
@@ -2674,7 +2674,7 @@
   },
   {
     "id": "fcg1-cawthon-chaos-090",
-    "name": "Nightmare Cupcake {token}",
+    "name": "Nightmare Cupcake",
     "cost": "NULL",
     "jp": 1,
     "text": "WHEN KILLED: This card deals one damage to whichever player has this card on their map.",
@@ -3636,7 +3636,7 @@
   },
   {
     "id": "fcg1-cawthon-chaos-121",
-    "name": "Lumber Bot {token}",
+    "name": "Lumber Bot",
     "cost": "NULL",
     "jp": 1,
     "text": "",
@@ -3672,7 +3672,7 @@
   },
   {
     "id": "fcg1-cawthon-chaos-122",
-    "name": "Auto Chipper {token}",
+    "name": "Auto Chipper",
     "cost": "NULL",
     "jp": 3,
     "text": "",
@@ -5030,7 +5030,7 @@
   },
   {
     "id": "fcg1-cawthon-chaos-165",
-    "name": "Bon-Bon \"Bonnie Hand Puppet\" {token}",
+    "name": "Bon-Bon \"Bonnie Hand Puppet\"",
     "cost": "NULL",
     "jp": 1,
     "text": "This card is treated as a \"Funtime\" while in play. When this card deactivates- gain 10% then Kill it",
@@ -9488,7 +9488,7 @@
   },
   {
     "id": "clockwork-minireena-token-the-funtime-entourage-324",
-    "name": "Clockwork Minireena {token} \"The Funtime Entourage\"",
+    "name": "Clockwork Minireena \"The Funtime Entourage\"",
     "cost": "NULL",
     "jp": 1,
     "text": "",
@@ -11097,7 +11097,7 @@
   },
   {
     "id": "glamrock-endo-token-378",
-    "name": "Glamrock Endo {token}",
+    "name": "Glamrock Endo",
     "cost": "NULL",
     "jp": 2,
     "text": "This card can't attack while there's an active card in its path.",
@@ -11153,7 +11153,7 @@
   },
   {
     "id": "mini-music-man-token-380",
-    "name": "Mini Music Man {token}",
+    "name": "Mini Music Man",
     "cost": "NULL",
     "jp": 0,
     "text": "This card has exactly 1 JP while attacking.",
@@ -11911,7 +11911,7 @@
   },
   {
     "id": "glitchtrap-minion-token-403",
-    "name": "Glitchtrap Minion {token}",
+    "name": "Glitchtrap Minion",
     "cost": "NULL",
     "jp": 0,
     "text": "",
@@ -13447,7 +13447,7 @@
   },
   {
     "id": "cutout-token-459",
-    "name": "Cutout {token}",
+    "name": "Cutout",
     "cost": "NULL",
     "jp": 0,
     "text": "",
@@ -16385,7 +16385,7 @@
   },
   {
     "id": "fear-phantom-token-560",
-    "name": "Fear Phantom {token}",
+    "name": "Fear Phantom",
     "cost": "NULL",
     "jp": 1,
     "text": "Aggressive. Agony: Every adjacent card has -1 JP.",
@@ -16980,7 +16980,7 @@
   },
   {
     "id": "balsa-puppet-token-577",
-    "name": "Balsa Puppet {token}",
+    "name": "Balsa Puppet",
     "cost": "NULL",
     "jp": 0,
     "text": "Retired (This card can only attack if an effect enables it to do so).",
@@ -19581,7 +19581,7 @@
   },
   {
     "id": "cupcake-movie-token-665",
-    "name": "Cupcake [Movie] {token}",
+    "name": "Cupcake [Movie]",
     "cost": "NULL",
     "jp": 1,
     "text": "This card may be played on the same space as a card with \"(Movie)\" in it name.",
@@ -20623,7 +20623,7 @@
   },
   {
     "id": "new-friend-token-700",
-    "name": "New Friend {Token}",
+    "name": "New Friend",
     "cost": "NULL",
     "jp": 0,
     "text": "Bizarre. Defender. WHEN ATTACKING: This card has +1 JP. WHEN KILLED: Flip a coin- if Heads: deal 1 damage: if tails take 1 Damage.",
