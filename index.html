@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>FCG Deck Builder</title>
   <style>
     :root {
@@ -1597,7 +1597,9 @@
         overflow-y: auto !important;
       }
 
-      /* Bottom tab bar — in document flow so it never covers pane content */
+      /* Bottom tab bar — in document flow so it never covers pane content.
+         Extra bottom padding keeps the tabs above the phone's home / gesture bar
+         even when the browser reports a 0 safe-area inset. */
       .mobile-nav {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
@@ -1608,7 +1610,7 @@
         background: #120a0e;
         border-top: 1px solid var(--border);
         box-shadow: 0 -6px 24px rgba(0,0,0,0.55);
-        padding: 4px 6px calc(4px + env(safe-area-inset-bottom, 0px));
+        padding: 6px 6px max(56px, calc(10px + env(safe-area-inset-bottom, 0px)));
         width: 100%;
       }
 
