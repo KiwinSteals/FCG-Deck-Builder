@@ -1250,19 +1250,55 @@
       }
 
       header {
-        padding: 8px 10px;
+        padding: 8px 10px 10px;
         gap: 8px;
         align-items: center;
+        /* Title + Easy Search on first row; actions; then search full width */
       }
 
       header h1 {
-        font-size: 1rem;
-        letter-spacing: 0.8px;
+        font-size: 0.95rem;
+        letter-spacing: 0.6px;
+        flex: 0 0 auto;
       }
 
       .mode-btn {
         padding: 7px 10px;
         font-size: 0.72rem;
+        margin-left: auto; /* push Easy Search to the right of title */
+      }
+
+      .header-actions {
+        margin-left: 0;
+        width: 100%;
+        order: 4;
+        display: flex;
+        gap: 8px;
+        flex-wrap: nowrap;
+        justify-content: stretch;
+        align-items: stretch;
+      }
+
+      .header-stats {
+        display: none; /* deck badge + library header cover this on mobile */
+      }
+
+      .precon-btn,
+      .request-edit-btn {
+        flex: 1 1 0;
+        margin: 0;
+        padding: 10px 8px;
+        font-size: 0.78rem;
+        text-align: center;
+        white-space: nowrap;
+      }
+
+      /* Request button sits outside header-actions in markup — pull into same row */
+      .request-edit-btn {
+        order: 4;
+        flex: 1 1 0;
+        width: auto;
+        min-width: 0;
       }
 
       .search-wrap {
@@ -1270,6 +1306,7 @@
         max-width: none;
         flex: 1 1 100%;
         order: 5;
+        width: 100%;
       }
 
       .search-wrap input {
@@ -1281,6 +1318,7 @@
         flex: 1 1 100%;
         order: 5;
         min-width: 0;
+        width: 100%;
       }
 
       .easy-search select {
@@ -1291,25 +1329,14 @@
         padding: 8px;
       }
 
-      .header-actions {
-        margin-left: 0;
-        gap: 8px;
-        flex-wrap: wrap;
-      }
-
-      .header-stats {
-        font-size: 0.75rem;
-        gap: 10px;
-      }
-
-      .precon-btn,
-      .request-edit-btn {
-        padding: 8px 11px;
-        font-size: 0.75rem;
-      }
-
       .search-hint {
         display: none;
+      }
+
+      /* Disable hover tooltips / previews on touch — they stick after tap */
+      .tooltip,
+      .deck-hover-preview {
+        display: none !important;
       }
 
       /* Single active pane; bottom nav switches views */
@@ -1362,9 +1389,14 @@
         display: flex;
       }
 
-      /* Filters full-screen */
+      /* Filters full-screen — extra bottom pad so credits clear the tab bar */
       .filters {
-        padding: 14px 14px 80px;
+        padding: 14px 14px calc(96px + env(safe-area-inset-bottom, 0px));
+      }
+
+      .filters .credits {
+        padding-bottom: 12px;
+        margin-bottom: 8px;
       }
 
       .filters h2 {
@@ -1385,7 +1417,7 @@
 
       /* Library */
       .library {
-        padding: 10px 10px 88px;
+        padding: 10px 10px calc(96px + env(safe-area-inset-bottom, 0px));
       }
 
       .library-header {
@@ -1475,14 +1507,30 @@
         font-size: 1.05rem;
       }
 
+      /* Keep deck tools above the fixed tab bar */
       .deck-footer {
-        padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px));
+        padding: 10px 12px 10px;
         gap: 8px;
+        margin-bottom: 0;
+        padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px));
+        background: var(--bg-panel);
+        flex-shrink: 0;
+      }
+
+      .deck-footer-row {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 6px;
       }
 
       .deck-footer button {
-        padding: 12px 8px;
-        font-size: 0.85rem;
+        padding: 12px 4px;
+        font-size: 0.78rem;
+        min-height: 44px;
+      }
+
+      .deck-panel {
+        padding-bottom: 0;
       }
 
       /* Bottom tab bar */
@@ -1918,7 +1966,6 @@
     }
 
     .request-edit-btn {
-      /* The Load Deck group owns the header's right-alignment spacer. */
       margin-left: 0;
       padding: 9px 14px;
       background: #b71c1c;
@@ -2129,8 +2176,8 @@
         <div>Showing: <strong id="showingCount">0</strong></div>
       </div>
       <button type="button" class="precon-btn" id="openPreconBtn">Load Deck</button>
+      <button type="button" class="request-edit-btn" id="openRequestBtn">Request an Edit</button>
     </div>
-    <button type="button" class="request-edit-btn" id="openRequestBtn">Request an Edit</button>
     <div class="search-hint" id="searchHint">
       Search: plain words · <code>"exact phrase"</code> · <code>{tag}</code> (set/map/design/type/origin) · <code>[ability]</code>
     </div>
@@ -3116,18 +3163,26 @@
 
       grid.querySelectorAll(".card").forEach(el => {
         el.addEventListener("click", () => {
+          hideTooltip();
           if (el.dataset.suppressClick === "1") return;
           addToDeck(el.dataset.id);
           updateMobileDeckBadge();
-          // On mobile, briefly acknowledge add via badge; optional switch not forced
         });
         el.addEventListener("contextmenu", e => {
           e.preventDefault();
+          hideTooltip();
           openDetail(el.dataset.id);
         });
-        el.addEventListener("mouseenter", e => showTooltip(e, el.dataset.id));
+        el.addEventListener("mouseenter", e => {
+          if (isMobileLayout() || ("ontouchstart" in window && e.sourceCapabilities && e.sourceCapabilities.firesTouchEvents)) return;
+          if (window.matchMedia("(hover: none)").matches) return;
+          showTooltip(e, el.dataset.id);
+        });
         el.addEventListener("mouseleave", hideTooltip);
-        el.addEventListener("mousemove", moveTooltip);
+        el.addEventListener("mousemove", e => {
+          if (window.matchMedia("(hover: none)").matches) return;
+          moveTooltip(e);
+        });
         bindCardTouch(el, el.dataset.id);
       });
     }
@@ -3325,6 +3380,7 @@
 
         el.addEventListener("mouseenter", e => {
           if (dragId) return;
+          if (isMobileLayout() || window.matchMedia("(hover: none)").matches) return;
           const card = CARDS.find(c => c.id === el.dataset.id);
           if (card) showDeckPreview(card, e.clientX, e.clientY);
         });
@@ -4452,6 +4508,7 @@ function openSearchHelp() {
 
     function bindCardTouch(el, id) {
       el.addEventListener("touchstart", e => {
+        hideTooltip();
         if (!isMobileLayout()) return;
         if (e.touches.length !== 1) return;
         clearLongPress();
