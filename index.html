@@ -548,11 +548,25 @@
 
     /* ========== CENTER: CARD GRID ========== */
     .library {
-      overflow-y: auto;
+      overflow: hidden;
       padding: 16px;
       background: var(--bg);
       min-height: 0;
       height: 100%;
+      display: flex;
+      flex-direction: column;
+      box-sizing: border-box;
+    }
+
+    .library-header,
+    .collection-controls {
+      flex-shrink: 0;
+    }
+
+    .library-scroll {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
     }
 
     .library-header {
@@ -1340,12 +1354,14 @@
       }
 
       /* Single active pane; bottom nav switches views */
+      /* Reserve space for the fixed tab bar so nothing draws under it */
       main {
         grid-template-columns: 1fr;
         grid-template-rows: 1fr;
         min-height: 0;
         flex: 1;
-        padding-bottom: 0;
+        padding-bottom: calc(58px + env(safe-area-inset-bottom, 0px));
+        box-sizing: border-box;
       }
 
       main.easy-mode {
@@ -1353,7 +1369,7 @@
       }
 
       main.easy-mode .filters {
-        display: none; /* still toggled by mobile pane */
+        display: none;
       }
 
       .filters,
@@ -1365,38 +1381,31 @@
         min-height: 0;
         border: none;
         width: 100%;
+        box-sizing: border-box;
       }
 
       body.mobile-pane-cards .library,
       body.mobile-pane-filters .filters,
       body.mobile-pane-deck .deck-panel {
-        display: flex;
+        display: flex !important;
         flex-direction: column;
+        overflow: hidden; /* panes manage their own scroll regions */
       }
 
-      body.mobile-pane-cards .library {
-        display: block;
-        overflow-y: auto;
-      }
-
-      body.mobile-pane-filters .filters,
       body.mobile-pane-filters main.easy-mode .filters {
         display: flex !important;
-        overflow-y: auto;
       }
 
-      body.mobile-pane-deck .deck-panel {
-        display: flex;
-      }
-
-      /* Filters full-screen — extra bottom pad so credits clear the tab bar */
+      /* Filters: whole pane scrolls; bottom pad clears tab bar (via main padding) */
       .filters {
-        padding: 14px 14px calc(96px + env(safe-area-inset-bottom, 0px));
+        padding: 14px 14px 20px;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
       }
 
       .filters .credits {
-        padding-bottom: 12px;
-        margin-bottom: 8px;
+        padding-bottom: 8px;
+        margin-bottom: 4px;
       }
 
       .filters h2 {
@@ -1415,14 +1424,19 @@
         margin-bottom: 12px;
       }
 
-      /* Library */
+      /* Library: sticky title + paging; only the card grid scrolls */
       .library {
-        padding: 10px 10px calc(96px + env(safe-area-inset-bottom, 0px));
+        padding: 0;
+        overflow: hidden;
       }
 
       .library-header {
-        margin-bottom: 10px;
+        flex-shrink: 0;
+        margin: 0;
+        padding: 10px 10px 6px;
         gap: 8px;
+        background: var(--bg);
+        border-bottom: 1px solid transparent;
       }
 
       .library-header h2 {
@@ -1435,11 +1449,33 @@
       }
 
       .collection-controls {
+        flex-shrink: 0;
         flex-direction: column;
         align-items: stretch;
         gap: 8px;
         padding: 8px 10px;
-        margin: 8px 0 12px;
+        margin: 0;
+        border-radius: 0;
+        border-left: none;
+        border-right: none;
+        background: var(--bg-card);
+        border-top: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+        z-index: 5;
+      }
+
+      .mobile-detail-hint {
+        flex-shrink: 0;
+        margin: 8px 10px 0;
+      }
+
+      /* Scroll region for cards only */
+      .library-scroll {
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        padding: 10px 10px 16px;
       }
 
       .pagination-controls {
@@ -1470,16 +1506,18 @@
       }
 
       .card:hover {
-        transform: none; /* avoid sticky hover on touch */
+        transform: none;
       }
 
-      /* Deck full-screen */
+      /* Deck: header + scrollable list + footer always visible above tab bar */
       .deck-panel {
         border-left: none;
+        overflow: hidden;
       }
 
       .deck-header {
         padding: 12px 14px;
+        flex-shrink: 0;
       }
 
       .deck-name-input {
@@ -1488,7 +1526,11 @@
       }
 
       .deck-list {
-        padding: 4px 0 8px;
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        padding: 4px 0 12px;
       }
 
       .deck-card {
@@ -1498,7 +1540,7 @@
       }
 
       .deck-card-actions {
-        opacity: 1; /* always visible on touch */
+        opacity: 1;
       }
 
       .deck-btn {
@@ -1507,14 +1549,14 @@
         font-size: 1.05rem;
       }
 
-      /* Keep deck tools above the fixed tab bar */
       .deck-footer {
-        padding: 10px 12px 10px;
-        gap: 8px;
-        margin-bottom: 0;
-        padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px));
-        background: var(--bg-panel);
         flex-shrink: 0;
+        padding: 10px 12px 12px;
+        gap: 8px;
+        margin: 0;
+        background: var(--bg-panel);
+        border-top: 1px solid var(--border);
+        box-shadow: 0 -4px 16px rgba(0,0,0,0.35);
       }
 
       .deck-footer-row {
@@ -1527,10 +1569,6 @@
         padding: 12px 4px;
         font-size: 0.78rem;
         min-height: 44px;
-      }
-
-      .deck-panel {
-        padding-bottom: 0;
       }
 
       /* Bottom tab bar */
@@ -2295,11 +2333,13 @@
           <button type="button" id="lastPageBtn" aria-label="Last page">»</button>
         </div>
       </div>
-      <p class="mobile-detail-hint" id="mobileDetailHint">Tap a card to add · Hold for full details</p>
-      <div class="card-grid" id="cardGrid"></div>
-      <div class="empty-state" id="emptyState" style="display:none;">
-        <div style="font-size:2rem;">🃏</div>
-        <p>No cards match your search / filters.</p>
+      <div class="library-scroll">
+        <p class="mobile-detail-hint" id="mobileDetailHint">Tap a card to add · Hold for full details</p>
+        <div class="card-grid" id="cardGrid"></div>
+        <div class="empty-state" id="emptyState" style="display:none;">
+          <div style="font-size:2rem;">🃏</div>
+          <p>No cards match your search / filters.</p>
+        </div>
       </div>
     </section>
 
