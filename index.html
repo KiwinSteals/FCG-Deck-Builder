@@ -1257,10 +1257,14 @@
       html, body {
         height: 100%;
         height: 100dvh;
+        max-height: 100dvh;
+        overflow: hidden;
       }
 
       body {
         padding-bottom: 0;
+        display: flex;
+        flex-direction: column;
       }
 
       header {
@@ -1359,9 +1363,10 @@
         grid-template-columns: 1fr;
         grid-template-rows: 1fr;
         min-height: 0;
-        flex: 1;
-        padding-bottom: calc(58px + env(safe-area-inset-bottom, 0px));
+        flex: 1 1 auto;
+        padding-bottom: 0;
         box-sizing: border-box;
+        overflow: hidden;
       }
 
       main.easy-mode {
@@ -1550,41 +1555,61 @@
       }
 
       .deck-footer {
-        flex-shrink: 0;
+        display: block !important;
+        flex-shrink: 0 !important;
+        flex-grow: 0;
         padding: 10px 12px 12px;
         gap: 8px;
         margin: 0;
         background: var(--bg-panel);
         border-top: 1px solid var(--border);
         box-shadow: 0 -4px 16px rgba(0,0,0,0.35);
+        position: relative;
+        z-index: 2;
       }
 
       .deck-footer-row {
-        display: grid;
+        display: grid !important;
         grid-template-columns: repeat(4, 1fr);
         gap: 6px;
+        width: 100%;
       }
 
       .deck-footer button {
+        display: block;
+        width: 100%;
         padding: 12px 4px;
         font-size: 0.78rem;
         min-height: 44px;
       }
 
-      /* Bottom tab bar */
+      body.mobile-pane-deck .deck-panel {
+        display: flex !important;
+        flex-direction: column !important;
+        height: 100% !important;
+        max-height: 100%;
+        overflow: hidden !important;
+      }
+
+      body.mobile-pane-deck .deck-list {
+        flex: 1 1 auto !important;
+        min-height: 0 !important;
+        overflow-y: auto !important;
+      }
+
+      /* Bottom tab bar — in document flow so it never covers pane content */
       .mobile-nav {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
         gap: 0;
-        position: fixed;
-        left: 0;
-        right: 0;
-        bottom: 0;
+        position: relative;
+        flex-shrink: 0;
         z-index: 1500;
         background: #120a0e;
         border-top: 1px solid var(--border);
         box-shadow: 0 -6px 24px rgba(0,0,0,0.55);
         padding: 4px 6px calc(4px + env(safe-area-inset-bottom, 0px));
+        width: 100%;
       }
 
       .mobile-nav-btn {
