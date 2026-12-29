@@ -1234,9 +1234,400 @@
       main { grid-template-columns: 240px 1fr 260px; }
     }
 
+    /* ========== MOBILE / TABLET ========== */
+    .mobile-nav {
+      display: none;
+    }
+
     @media (max-width: 900px) {
-      main { grid-template-columns: 1fr; grid-template-rows: auto 1fr auto; }
-      .filters, .deck-panel { max-height: 280px; }
+      html, body {
+        height: 100%;
+        height: 100dvh;
+      }
+
+      body {
+        padding-bottom: 0;
+      }
+
+      header {
+        padding: 8px 10px;
+        gap: 8px;
+        align-items: center;
+      }
+
+      header h1 {
+        font-size: 1rem;
+        letter-spacing: 0.8px;
+      }
+
+      .mode-btn {
+        padding: 7px 10px;
+        font-size: 0.72rem;
+      }
+
+      .search-wrap {
+        min-width: 0;
+        max-width: none;
+        flex: 1 1 100%;
+        order: 5;
+      }
+
+      .search-wrap input {
+        padding: 10px 12px 10px 38px;
+        font-size: 1rem; /* avoid iOS zoom */
+      }
+
+      .easy-search {
+        flex: 1 1 100%;
+        order: 5;
+        min-width: 0;
+      }
+
+      .easy-search select {
+        max-width: none;
+        flex: 1 1 auto;
+        min-width: 88px;
+        font-size: 0.85rem;
+        padding: 8px;
+      }
+
+      .header-actions {
+        margin-left: 0;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .header-stats {
+        font-size: 0.75rem;
+        gap: 10px;
+      }
+
+      .precon-btn,
+      .request-edit-btn {
+        padding: 8px 11px;
+        font-size: 0.75rem;
+      }
+
+      .search-hint {
+        display: none;
+      }
+
+      /* Single active pane; bottom nav switches views */
+      main {
+        grid-template-columns: 1fr;
+        grid-template-rows: 1fr;
+        min-height: 0;
+        flex: 1;
+        padding-bottom: 0;
+      }
+
+      main.easy-mode {
+        grid-template-columns: 1fr;
+      }
+
+      main.easy-mode .filters {
+        display: none; /* still toggled by mobile pane */
+      }
+
+      .filters,
+      .library,
+      .deck-panel {
+        display: none;
+        max-height: none;
+        height: 100%;
+        min-height: 0;
+        border: none;
+        width: 100%;
+      }
+
+      body.mobile-pane-cards .library,
+      body.mobile-pane-filters .filters,
+      body.mobile-pane-deck .deck-panel {
+        display: flex;
+        flex-direction: column;
+      }
+
+      body.mobile-pane-cards .library {
+        display: block;
+        overflow-y: auto;
+      }
+
+      body.mobile-pane-filters .filters,
+      body.mobile-pane-filters main.easy-mode .filters {
+        display: flex !important;
+        overflow-y: auto;
+      }
+
+      body.mobile-pane-deck .deck-panel {
+        display: flex;
+      }
+
+      /* Filters full-screen */
+      .filters {
+        padding: 14px 14px 80px;
+      }
+
+      .filters h2 {
+        margin-top: 14px;
+      }
+
+      .chip {
+        padding: 8px 12px;
+        font-size: 0.85rem;
+        min-height: 36px;
+      }
+
+      .clear-btn {
+        padding: 12px;
+        font-size: 0.95rem;
+        margin-bottom: 12px;
+      }
+
+      /* Library */
+      .library {
+        padding: 10px 10px 88px;
+      }
+
+      .library-header {
+        margin-bottom: 10px;
+        gap: 8px;
+      }
+
+      .library-header h2 {
+        font-size: 0.9rem;
+      }
+
+      .sort-select {
+        font-size: 0.85rem;
+        padding: 8px 10px;
+      }
+
+      .collection-controls {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+        padding: 8px 10px;
+        margin: 8px 0 12px;
+      }
+
+      .pagination-controls {
+        gap: 4px;
+      }
+
+      .pagination-controls button,
+      .paging-toggle {
+        padding: 8px 10px;
+        font-size: 0.8rem;
+      }
+
+      .card-grid {
+        grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+        gap: 10px;
+      }
+
+      .card-info {
+        padding: 6px 8px 8px;
+      }
+
+      .card-name {
+        font-size: 0.75rem;
+      }
+
+      .card-meta {
+        font-size: 0.65rem;
+      }
+
+      .card:hover {
+        transform: none; /* avoid sticky hover on touch */
+      }
+
+      /* Deck full-screen */
+      .deck-panel {
+        border-left: none;
+      }
+
+      .deck-header {
+        padding: 12px 14px;
+      }
+
+      .deck-name-input {
+        font-size: 1.05rem;
+        padding: 10px 12px;
+      }
+
+      .deck-list {
+        padding: 4px 0 8px;
+      }
+
+      .deck-card {
+        padding: 10px 14px;
+        gap: 10px;
+        min-height: 48px;
+      }
+
+      .deck-card-actions {
+        opacity: 1; /* always visible on touch */
+      }
+
+      .deck-btn {
+        width: 32px;
+        height: 32px;
+        font-size: 1.05rem;
+      }
+
+      .deck-footer {
+        padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px));
+        gap: 8px;
+      }
+
+      .deck-footer button {
+        padding: 12px 8px;
+        font-size: 0.85rem;
+      }
+
+      /* Bottom tab bar */
+      .mobile-nav {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0;
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 1500;
+        background: #120a0e;
+        border-top: 1px solid var(--border);
+        box-shadow: 0 -6px 24px rgba(0,0,0,0.55);
+        padding: 4px 6px calc(4px + env(safe-area-inset-bottom, 0px));
+      }
+
+      .mobile-nav-btn {
+        appearance: none;
+        border: none;
+        background: transparent;
+        color: var(--text-muted);
+        font: inherit;
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        padding: 8px 4px 10px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 3px;
+        cursor: pointer;
+        border-radius: 8px;
+        position: relative;
+      }
+
+      .mobile-nav-btn .nav-icon {
+        font-size: 1.25rem;
+        line-height: 1;
+      }
+
+      .mobile-nav-btn.active {
+        color: var(--gold);
+        background: rgba(232,160,32,0.12);
+      }
+
+      .mobile-nav-btn .nav-badge {
+        position: absolute;
+        top: 4px;
+        right: calc(50% - 28px);
+        min-width: 18px;
+        height: 18px;
+        padding: 0 5px;
+        border-radius: 9px;
+        background: var(--accent);
+        color: #1a1008;
+        font-size: 0.68rem;
+        font-weight: 800;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        line-height: 1;
+      }
+
+      .mobile-nav-btn .nav-badge.show {
+        display: flex;
+      }
+
+      /* Detail / overlays: full-bleed on small screens */
+      .detail-panel {
+        flex-direction: column;
+        align-items: center;
+        padding: 14px;
+        gap: 14px;
+        max-height: 96vh;
+        border-radius: 10px;
+      }
+
+      .detail-images img {
+        width: min(280px, 78vw);
+        max-width: 100%;
+      }
+
+      .detail-images .token-block img {
+        width: min(200px, 60vw);
+      }
+
+      .detail-info h2 {
+        font-size: 1.25rem;
+      }
+
+      .stats-panel {
+        max-height: 94vh;
+        border-radius: 8px;
+      }
+
+      .stats-kpis {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .stats-cols {
+        grid-template-columns: 1fr;
+      }
+
+      .precon-box,
+      .request-box,
+      .help-box {
+        max-height: 92vh;
+        overflow: auto;
+      }
+
+      .tour-panel {
+        width: calc(100vw - 20px);
+        max-height: min(50vh, 360px);
+      }
+
+      /* Long-press hint for card detail (no right-click on phones) */
+      .mobile-detail-hint {
+        display: block;
+        font-size: 0.72rem;
+        color: var(--text-muted);
+        margin: 0 0 8px;
+        text-align: center;
+      }
+    }
+
+    @media (min-width: 901px) {
+      .mobile-detail-hint { display: none; }
+    }
+
+    @media (max-width: 480px) {
+      header h1 {
+        font-size: 0.92rem;
+      }
+
+      .card-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+      }
+
+      .header-stats {
+        display: none; /* stats still in library header / mobile nav */
+      }
     }
 
     /* ========== DETAIL VIEW (right-click) ========== */
@@ -1857,6 +2248,7 @@
           <button type="button" id="lastPageBtn" aria-label="Last page">»</button>
         </div>
       </div>
+      <p class="mobile-detail-hint" id="mobileDetailHint">Tap a card to add · Hold for full details</p>
       <div class="card-grid" id="cardGrid"></div>
       <div class="empty-state" id="emptyState" style="display:none;">
         <div style="font-size:2rem;">🃏</div>
@@ -1885,6 +2277,23 @@
       </div>
     </aside>
   </main>
+
+  <nav class="mobile-nav" id="mobileNav" aria-label="Main sections">
+    <button type="button" class="mobile-nav-btn active" data-pane="cards" id="mobileNavCards">
+      <span class="nav-icon" aria-hidden="true">🃏</span>
+      <span>Cards</span>
+    </button>
+    <button type="button" class="mobile-nav-btn" data-pane="filters" id="mobileNavFilters">
+      <span class="nav-icon" aria-hidden="true">⚙</span>
+      <span>Filters</span>
+    </button>
+    <button type="button" class="mobile-nav-btn" data-pane="deck" id="mobileNavDeck">
+      <span class="nav-icon" aria-hidden="true">📚</span>
+      <span>Deck</span>
+      <span class="nav-badge" id="mobileDeckBadge">0</span>
+    </button>
+  </nav>
+
 
 
   <section class="tour-panel" id="tourPanel" role="dialog" aria-modal="false" aria-live="polite" hidden>
@@ -2706,7 +3115,12 @@
       }).join("");
 
       grid.querySelectorAll(".card").forEach(el => {
-        el.addEventListener("click", () => addToDeck(el.dataset.id));
+        el.addEventListener("click", () => {
+          if (el.dataset.suppressClick === "1") return;
+          addToDeck(el.dataset.id);
+          updateMobileDeckBadge();
+          // On mobile, briefly acknowledge add via badge; optional switch not forced
+        });
         el.addEventListener("contextmenu", e => {
           e.preventDefault();
           openDetail(el.dataset.id);
@@ -2714,6 +3128,7 @@
         el.addEventListener("mouseenter", e => showTooltip(e, el.dataset.id));
         el.addEventListener("mouseleave", hideTooltip);
         el.addEventListener("mousemove", moveTooltip);
+        bindCardTouch(el, el.dataset.id);
       });
     }
 
@@ -2858,6 +3273,7 @@
 
       let total = ordered.reduce((s, x) => s + x.count, 0);
       document.getElementById("deckTotal").textContent = total;
+      updateMobileDeckBadge();
 
       const status = document.getElementById("deckStatus");
       if (total === 0) {
@@ -3975,6 +4391,92 @@ function openSearchHelp() {
     preconOverlay.addEventListener("click", event => {
       if (event.target === preconOverlay) closePreconChooser();
     });
+
+
+    // ========== MOBILE NAV + TOUCH ==========
+    const MOBILE_MQ = window.matchMedia("(max-width: 900px)");
+    let mobilePane = "cards";
+
+    function isMobileLayout() {
+      return MOBILE_MQ.matches;
+    }
+
+    function setMobilePane(pane) {
+      mobilePane = pane === "filters" || pane === "deck" ? pane : "cards";
+      document.body.classList.remove("mobile-pane-cards", "mobile-pane-filters", "mobile-pane-deck");
+      if (isMobileLayout()) {
+        document.body.classList.add("mobile-pane-" + mobilePane);
+      }
+      document.querySelectorAll(".mobile-nav-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.pane === mobilePane);
+      });
+    }
+
+    function syncMobileLayout() {
+      if (isMobileLayout()) {
+        setMobilePane(mobilePane);
+      } else {
+        document.body.classList.remove("mobile-pane-cards", "mobile-pane-filters", "mobile-pane-deck");
+      }
+    }
+
+    function updateMobileDeckBadge() {
+      const badge = document.getElementById("mobileDeckBadge");
+      if (!badge) return;
+      const total = Object.values(deck).reduce((s, n) => s + (n || 0), 0);
+      badge.textContent = String(total);
+      badge.classList.toggle("show", total > 0);
+    }
+
+    document.querySelectorAll(".mobile-nav-btn").forEach(btn => {
+      btn.addEventListener("click", () => setMobilePane(btn.dataset.pane));
+    });
+
+    MOBILE_MQ.addEventListener("change", syncMobileLayout);
+    syncMobileLayout();
+
+    // Long-press on cards → detail (mobile has no right-click)
+    let longPressTimer = null;
+    let longPressId = null;
+    let longPressMoved = false;
+    const LONG_PRESS_MS = 480;
+
+    function clearLongPress() {
+      if (longPressTimer) {
+        clearTimeout(longPressTimer);
+        longPressTimer = null;
+      }
+      longPressId = null;
+      longPressMoved = false;
+    }
+
+    function bindCardTouch(el, id) {
+      el.addEventListener("touchstart", e => {
+        if (!isMobileLayout()) return;
+        if (e.touches.length !== 1) return;
+        clearLongPress();
+        longPressId = id;
+        longPressMoved = false;
+        longPressTimer = setTimeout(() => {
+          longPressTimer = null;
+          if (longPressId === id && !longPressMoved) {
+            openDetail(id);
+            // Prevent the synthetic click from also adding to deck
+            el.dataset.suppressClick = "1";
+            setTimeout(() => { delete el.dataset.suppressClick; }, 400);
+          }
+        }, LONG_PRESS_MS);
+      }, { passive: true });
+
+      el.addEventListener("touchmove", () => {
+        longPressMoved = true;
+        clearLongPress();
+      }, { passive: true });
+
+      el.addEventListener("touchend", clearLongPress, { passive: true });
+      el.addEventListener("touchcancel", clearLongPress, { passive: true });
+    }
+
 
     // ========== INIT ==========
     async function loadCards() {
