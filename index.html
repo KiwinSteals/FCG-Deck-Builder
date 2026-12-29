@@ -1661,6 +1661,40 @@
       .detail-images img { width: 200px; }
       .detail-images .token-block img { width: 140px; }
     }
+
+    /* First-time guided tour */
+    .tour-highlight {
+      position: relative !important;
+      z-index: 4101 !important;
+      outline: 3px solid #f2b84b !important;
+      outline-offset: 5px !important;
+      box-shadow: 0 0 0 9999px rgba(0,0,0,.66), 0 0 24px rgba(242,184,75,.8) !important;
+      border-radius: 5px;
+    }
+    .tour-panel {
+      position: fixed;
+      z-index: 4200;
+      right: 24px;
+      bottom: 24px;
+      width: min(390px, calc(100vw - 32px));
+      background: #160e12;
+      color: var(--text);
+      border: 1px solid #b98536;
+      border-radius: 9px;
+      box-shadow: 0 16px 48px rgba(0,0,0,.75);
+      padding: 18px;
+    }
+    .tour-panel[hidden] { display: none; }
+    .tour-kicker { color: #e8b65c; font-size: .72rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    .tour-panel h2 { margin: 7px 0 8px; font-size: 1.2rem; color: #fff0d2; }
+    .tour-panel p { margin: 0; color: #d8cbd0; font-size: .9rem; line-height: 1.5; }
+    .tour-actions { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:17px; }
+    .tour-actions button { border:1px solid #805c35; border-radius:5px; padding:8px 12px; color:#fff; background:#30202a; cursor:pointer; font-weight:700; }
+    .tour-actions button.primary { background:#a56b24; border-color:#d7a34d; color:#fff; }
+    .tour-actions button:disabled { opacity:.35; cursor:not-allowed; }
+    .tour-progress { color:#bba9af; font-size:.78rem; }
+    @media (max-width: 600px) { .tour-panel { right: 12px; bottom: 12px; } }
+
   </style>
 </head>
 <body>
@@ -1839,6 +1873,21 @@
     </aside>
   </main>
 
+
+  <section class="tour-panel" id="tourPanel" role="dialog" aria-modal="false" aria-live="polite" hidden>
+    <div class="tour-kicker">FCG Deck Builder · Quick tour</div>
+    <h2 id="tourTitle">Welcome!</h2>
+    <p id="tourDescription"></p>
+    <div class="tour-actions">
+      <span class="tour-progress" id="tourProgress"></span>
+      <div style="display:flex;gap:7px;">
+        <button type="button" id="tourSkipBtn">Skip tour</button>
+        <button type="button" id="tourBackBtn">Back</button>
+        <button type="button" class="primary" id="tourNextBtn">Next</button>
+      </div>
+    </div>
+  </section>
+
   <div class="stats-overlay" id="statsOverlay">
     <div class="stats-panel" id="statsPanel"></div>
   </div>
@@ -1888,6 +1937,7 @@
         </ul>
       </div>
       <div class="help-box-footer">
+        <button type="button" id="restartTourBtn">Take the quick tour</button>
         <button type="button" id="helpCloseBtn">Close</button>
       </div>
     </div>
@@ -3402,6 +3452,69 @@
       );
     }
 
+
+    // ========== FIRST-TIME USER TOUR ==========
+    const TOUR_STEPS = [
+      { selector: "#searchInput", title: "Search the card collection", text: "Type words to search card names and rules text. You can combine plain words, quoted exact phrases, {tags}, and [abilities] in one search." },
+      { selector: "#searchHelpBtn", title: "Search help", text: "Click the ? button for examples of every search syntax, plus tips for interacting with cards." },
+      { selector: "#easySearchBtn", title: "Easy Search", text: "Switch between the text search and visual filters. Easy Search gives you dropdowns instead of needing to remember search tags.", prepare: () => closePreconChooser() },
+      { selector: "#easySearchWrap", title: "Filter with dropdowns", text: "Choose Set, Rarity, Cost, JP, Map, Design, Type, and Origin. You can combine dropdown filters; use Reset to clear these dropdowns.", prepare: () => { closePreconChooser(); setEasyMode(true); } },
+      { selector: "#openPreconBtn", title: "Load Deck", text: "This opens the deck loader. You can choose one of the premade decks or paste a decklist in Untap text format." , prepare: () => closePreconChooser() },
+      { selector: "#preconSelect", title: "Precons", text: "Choose a premade deck to preview its card count, then click Load Deck. The Paste Deck tab lets you import an Untap-format decklist instead.", prepare: () => openPreconChooser() },
+      { selector: "#openRequestBtn", title: "Request an Edit", text: "Use this button to report missing cards, incorrect information, bugs, or suggest improvements to the website.", prepare: () => closePreconChooser() },
+      { selector: "#deckNameInput", title: "Name your deck", text: "Edit this field to give your current deck a name. The name is used when exporting your deck." },
+      { selector: "#deckList", title: "Your deck list", text: "Cards you add appear here. Left-click a card in the collection to add it (up to 3 copies). Use the controls on each deck entry to manage your cards." },
+      { selector: ".deck-footer-row", title: "Your four deck tools", text: "Stats shows a deck composition report. TTS exports a Tabletop Simulator deck file. Untap exports an Untap text decklist. Clear removes every card from the current deck after confirmation." }
+    ];
+    let tourIndex = 0;
+    let tourActive = false;
+    let tourTarget = null;
+
+    function clearTourHighlight() {
+      if (tourTarget) tourTarget.classList.remove("tour-highlight");
+      tourTarget = null;
+    }
+    function finishTour(completed) {
+      clearTourHighlight();
+      document.getElementById("tourPanel").hidden = true;
+      tourActive = false;
+      closePreconChooser();
+      if (completed) {
+        try { localStorage.setItem("fcgFirstTimeTourComplete", "true"); } catch (_) {}
+      }
+    }
+    function showTourStep(index) {
+      clearTourHighlight();
+      tourIndex = Math.max(0, Math.min(index, TOUR_STEPS.length - 1));
+      const step = TOUR_STEPS[tourIndex];
+      if (step.prepare) step.prepare();
+      const target = document.querySelector(step.selector);
+      if (target) {
+        tourTarget = target;
+        target.classList.add("tour-highlight");
+        target.scrollIntoView({ behavior: "smooth", block: "center", inline: "nearest" });
+      }
+      document.getElementById("tourTitle").textContent = step.title;
+      document.getElementById("tourDescription").textContent = step.text;
+      document.getElementById("tourProgress").textContent = `${tourIndex + 1} of ${TOUR_STEPS.length}`;
+      document.getElementById("tourBackBtn").disabled = tourIndex === 0;
+      document.getElementById("tourNextBtn").textContent = tourIndex === TOUR_STEPS.length - 1 ? "Finish" : "Next";
+      document.getElementById("tourPanel").hidden = false;
+    }
+    function startTour() {
+      tourActive = true;
+      showTourStep(0);
+    }
+    document.getElementById("tourNextBtn").addEventListener("click", () => {
+      if (tourIndex >= TOUR_STEPS.length - 1) finishTour(true);
+      else showTourStep(tourIndex + 1);
+    });
+    document.getElementById("tourBackBtn").addEventListener("click", () => {
+      if (tourIndex > 0) showTourStep(tourIndex - 1);
+    });
+    document.getElementById("tourSkipBtn").addEventListener("click", () => finishTour(true));
+
+
     // ========== EVENT LISTENERS ==========
         document.getElementById("easySearchBtn").addEventListener("click", () => {
       setEasyMode(!easyMode);
@@ -3436,6 +3549,7 @@ function openSearchHelp() {
       openSearchHelp();
     });
     document.getElementById("helpCloseBtn").addEventListener("click", closeSearchHelp);
+    document.getElementById("restartTourBtn").addEventListener("click", () => { closeSearchHelp(); startTour(); });
     document.getElementById("helpOverlay").addEventListener("click", e => {
       if (e.target.id === "helpOverlay") closeSearchHelp();
     });
@@ -3742,6 +3856,9 @@ function openSearchHelp() {
 
         CARDS = data;
         render();
+        let tourSeen = false;
+        try { tourSeen = localStorage.getItem("fcgFirstTimeTourComplete") === "true"; } catch (_) {}
+        if (!tourSeen) setTimeout(startTour, 650);
       } catch (error) {
         console.error("Failed to load card database:", error);
         document.getElementById("cardGrid").innerHTML =
